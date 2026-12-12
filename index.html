@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allemand – remise à niveau</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#15171c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Allemand">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#15171c,#eef0f4);--mut:light-dark(#5b6170,#a3a9b6);--card:light-dark(#f3f4f6,#1b1e24);--line:light-dark(#d9dce3,#323641);--band:#15171c;--gold:#ffce00;--ok:light-dark(#137a3f,#5fd08f);--ko:light-dark(#b8202a,#ff7b82);--okbg:light-dark(#e2f4e9,#14301f);--kobg:light-dark(#fde5e6,#3a171a);--btn:light-dark(#15171c,#ffce00);--btnink:light-dark(#ffffff,#111317);--der:light-dark(#1f5fd6,#7fb0ff);--die:light-dark(#c62832,#ff8a91);--das:light-dark(#16804a,#6ad79a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+.top{background:var(--band);color:#f4f4f0;padding:18px max(4vw,16px) 0}
+.top .in{max-width:1100px;margin:0 auto}
+.top h1{font-size:clamp(26px,5vw,40px);font-weight:800}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 10px;align-items:flex-end}
+.stat b{font:800 28px/1 Archivo,sans-serif;color:var(--gold)}
+.stat span{font-size:13px;color:#c3c7d0;display:block;margin-top:4px}
+.goal{flex:1 1 220px}
+.goal span{font-size:13px;color:#c3c7d0;display:block;margin-bottom:6px}
+.bar{height:12px;background:#30333c;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:1100px;margin:0 auto;scrollbar-width:none}
+nav button{background:none;border:0;color:#c3c7d0;font:600 16px Inter,sans-serif;padding:12px 16px;min-height:48px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{color:#fff;border-color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:22px max(4vw,16px) 64px}
+.card{background:var(--card);border-radius:18px;padding:clamp(18px,4vw,32px);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 24px;border-radius:12px;border:2px solid transparent;background:var(--btn);color:var(--btnink);font:700 17px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.petit{min-height:44px;font-size:15px;padding:8px 16px}
+.btn[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.opt{min-height:58px;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;color:var(--ink);font:500 18px Inter,sans-serif;padding:12px 16px;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ko{border-color:var(--ko);background:var(--kobg)}
+input[type=text],input[type=password],input[type=date],select{font:500 20px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:54px}
+select,input[type=date]{font-size:16px;width:auto}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.q{font:700 clamp(22px,4.6vw,30px)/1.25 Archivo,sans-serif;margin:8px 0 18px;overflow-wrap:break-word}
+.cons{color:var(--mut);font-size:15px;font-weight:600}
+.prog{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;margin-bottom:8px}
+.pbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}.pbar i{display:block;height:100%;background:var(--btn)}
+.fb{border-radius:12px;padding:14px 16px;margin-top:16px;line-height:1.5}.fb.ok{background:var(--okbg)}.fb.ko{background:var(--kobg)}
+.fb b.t{display:block;font:800 20px Archivo,sans-serif;margin-bottom:4px}.fb.ok b.t{color:var(--ok)}.fb.ko b.t{color:var(--ko)}
+.fb .rem{display:block;margin-top:6px;font-size:15px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{min-height:48px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 18px Inter,sans-serif;cursor:pointer}
+.zone{min-height:66px;border:2px dashed var(--line);border-radius:12px;padding:8px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zone .tile{border-color:var(--btn)}
+.uml{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.uml button{min-width:52px;min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 19px Inter,sans-serif;cursor:pointer}
+.spk{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;vertical-align:middle;flex:none}
+.spk svg{width:22px;height:22px}
+.mot{font:800 clamp(34px,8vw,52px)/1.05 Archivo,sans-serif;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}
+.regle p{margin:0 0 8px}
+.hero h2{font-size:clamp(30px,6vw,46px)}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
+.big div b{display:block;font:800 clamp(40px,9vw,64px)/1 Archivo,sans-serif}
+.big div span{color:var(--mut);font-size:15px}
+.mut{color:var(--mut)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.hb{height:10px;background:var(--line);border-radius:5px;overflow:hidden;grid-column:1/-1}.hb i{display:block;height:100%;background:var(--btn)}
+.hb.tri{display:flex}.hb.tri i:nth-child(1){background:var(--ok)}.hb.tri i:nth-child(2){background:var(--gold)}.hb.tri i:nth-child(3){background:var(--ko)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:8px}
+.leg b{font-size:18px}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ok)}
+.wl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;align-items:center}
+.wl .w{font-weight:600}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.banner{background:var(--kobg);color:var(--ink);padding:12px max(4vw,16px);text-align:center;font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:12px;margin:12px 0}
+.figs div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.figs b{display:block;font:800 30px/1.1 Archivo,sans-serif}
+.figs span{color:var(--mut);font-size:14px}
+.err{padding:10px 0;border-bottom:1px solid var(--line)}.err:last-child{border-bottom:0}
+.err .g{color:var(--ok);font-weight:700}.err .b{color:var(--ko)}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:6px;background:var(--line);margin-left:6px}
+pre,.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.ok{color:var(--ok);font-weight:700}td.ko{color:var(--ko);font-weight:700}
+textarea{width:100%;min-height:200px;font:14px/1.4 ui-monospace,Consolas,monospace;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.center{text-align:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(max-width:420px){nav button{padding:12px 9px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <h1>Allemand – remise à niveau</h1>
+  <div class="stats">
+   <div class="stat"><b id="sSerie">0</b><span>jours de suite</span></div>
+   <div class="stat"><b id="sDus">0</b><span>révisions dues</span></div>
+   <div class="goal"><span id="sGoalTxt">Objectif du jour : 0 / 15 min</span><div class="bar"><i id="sGoal"></i></div></div>
+  </div>
+ </div>
+ <nav role="tablist">
+  <button role="tab" id="t-seance" aria-selected="true" data-v="seance">Séance</button>
+  <button role="tab" id="t-modules" aria-selected="false" data-v="modules">Modules</button>
+  <button role="tab" id="t-mots" aria-selected="false" data-v="mots">Mots</button>
+  <button role="tab" id="t-parent" aria-selected="false" data-v="parent">Parent</button>
+ </nav>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main id="ecran"><div class="card"><p>Chargement de ta progression…</p></div></main>
+
+<script>
+{
+/* Adresse de l'application Web Google Apps Script (Deployer > Nouveau deploiement > Application Web).
+   Vide : tout reste sur le telephone, la page marche quand meme. */
+const URL_SCRIPT='';
+/*LOGIQUE-DEBUT*/
+const INTERVALLES=[0,1,3,7,14,30];
+const SEUIL_SERIE=10;
+const REGLAGES={nouveauxMots:6,nouvellesRegles:1,objectifMin:15};
+const ART={m:'der',f:'die',n:'das',p:'die'};
+
+function ymd(t){return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+function ajouterJours(d,n){const [y,m,j]=d.split('-').map(Number);return ymd(new Date(y,m-1,j+n))}
+
+/* Repetition espacee (Leitner) : boite 0..5, intervalles 1,3,7,14,30 jours */
+function noter(e,juste,d,libre){
+  const n=Object.assign({boite:0,vues:0,justes:0,faux:0},e||{});
+  n.vues++;n.derniere=d;n.vu=true;if(!n.introduit)n.introduit=d;
+  if(!juste){n.faux++;n.boite=0;n.prochaine=ajouterJours(d,1);n.erreurJour=d;return n}
+  n.justes++;
+  if(libre&&n.prochaine&&n.prochaine>d)return n;
+  if(n.erreurJour===d){n.boite=1;n.prochaine=ajouterJours(d,1);return n}
+  n.boite=Math.min((n.boite||0)+1,5);n.prochaine=ajouterJours(d,INTERVALLES[n.boite]);return n;
+}
+function categorie(e){return e.boite>=4?'ancre':e.boite>=2?'encours':'fragile'}
+
+/* Correction */
+function plier(s){return s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss')}
+function nettoyer(s,phrase){
+  s=String(s||'').normalize('NFC').replace(/[’`´]/g,"'").replace(/[«»"“”]/g,'').replace(/\s+/g,' ').trim();
+  s=s.replace(/\s*[.!?;:]+$/,'').trim();
+  if(phrase)s=s.replace(/\s*[,—–-]\s*/g,' ').replace(/[?!.]/g,'').replace(/\s+/g,' ').trim();
+  return s;
+}
+const REM_UML=a=>`Accepté, mais écris « ${a} » avec ä, ö, ü ou ß.`;
+const REM_MAJ=a=>`Attention aux majuscules : « ${a} ».`;
+function corriger(rep,attendus,phrase){
+  const r=nettoyer(rep,phrase);
+  if(!r)return{juste:false,remarque:''};
+  const A=attendus.map(a=>nettoyer(a,phrase));
+  for(const a of A)if(r===a)return{juste:true,remarque:''};
+  for(const a of A)if(plier(r)===plier(a))return{juste:true,remarque:REM_UML(a)};
+  for(const a of A)if(r.toLowerCase()===a.toLowerCase())return{juste:true,remarque:REM_MAJ(a)};
+  for(const a of A)if(plier(r).toLowerCase()===plier(a).toLowerCase())return{juste:true,remarque:REM_UML(a)+' '+REM_MAJ(a)};
+  return{juste:false,remarque:''};
+}
+function corrigerOrdre(rep,attendus){
+  const r=nettoyer(rep,true).toLowerCase();
+  return{juste:attendus.some(a=>nettoyer(a,true).toLowerCase()===r),remarque:''};
+}
+const egalSouple=(a,b)=>plier(nettoyer(a)).toLowerCase()===plier(nettoyer(b)).toLowerCase();
+function corrigerVoc(rep,v,pluriel){
+  if(pluriel){const pl=v.pl.split('/');return corriger(rep,pl.concat(pl.map(p=>'die '+p)))}
+  if(v.g==='-')return corriger(rep,[v.mot].concat(v.alts));
+  const art=ART[v.g],bon=art+' '+v.mot;
+  const res=corriger(rep,[bon].concat(v.alts));
+  if(res.juste)return res;
+  const r=nettoyer(rep),p=r.split(' ');
+  if(p.length>=2&&['der','die','das','den','dem','des','ein','eine'].includes(p[0].toLowerCase())&&egalSouple(p.slice(1).join(' '),v.mot))
+    return{juste:false,remarque:`Le mot est bon, mais l'article est « ${art} » : ${bon}.`};
+  if(egalSouple(r,v.mot))return{juste:false,remarque:`Le mot est bon, mais il manque l'article : ${bon}.`};
+  return res;
+}
+
+/* Vocabulaire : genre|mot|pluriel|francais|variantes acceptees (;) */
+const THEMES=[
+['famille','Famille',`m|Vater|Väter|père
+f|Mutter|Mütter|mère
+p|Eltern||parents
+m|Bruder|Brüder|frère
+f|Schwester|Schwestern|sœur
+p|Geschwister||frères et sœurs
+m|Sohn|Söhne|fils
+f|Tochter|Töchter|fille (de quelqu'un)
+n|Kind|Kinder|enfant
+m|Großvater|Großväter|grand-père|der Opa
+f|Großmutter|Großmütter|grand-mère|die Oma
+p|Großeltern||grands-parents
+m|Onkel|Onkel|oncle
+f|Tante|Tanten|tante
+m|Cousin|Cousins|cousin
+f|Cousine|Cousinen|cousine
+f|Familie|Familien|famille
+m|Mann|Männer|homme, mari
+f|Frau|Frauen|femme
+m|Junge|Jungen|garçon
+n|Mädchen|Mädchen|fille (jeune fille)
+m|Freund|Freunde|ami
+f|Freundin|Freundinnen|amie
+m|Hund|Hunde|chien
+f|Katze|Katzen|chat
+n|Baby|Babys|bébé
+m|Name|Namen|nom
+m|Geburtstag|Geburtstage|anniversaire
+p|Leute||gens
+-|heißen||s'appeler
+-|wohnen||habiter
+-|lieben||aimer (quelqu'un)
+-|alt||vieux, âgé
+-|jung||jeune
+-|verheiratet||marié
+-|nett||gentil`],
+['ecole','École',`f|Schule|Schulen|école
+m|Lehrer|Lehrer|professeur (homme)
+f|Lehrerin|Lehrerinnen|professeure (femme)
+m|Schüler|Schüler|élève (garçon)
+f|Schülerin|Schülerinnen|élève (fille)
+f|Klasse|Klassen|classe
+n|Buch|Bücher|livre
+n|Heft|Hefte|cahier
+m|Kuli|Kulis|stylo (à bille)|der Kugelschreiber;der Stift
+m|Bleistift|Bleistifte|crayon (à papier)
+n|Lineal|Lineale|règle (pour tracer)
+f|Tasche|Taschen|sac|die Schultasche
+m|Tisch|Tische|table
+m|Stuhl|Stühle|chaise
+f|Tafel|Tafeln|tableau (de la classe)
+n|Fach|Fächer|matière (scolaire)
+f|Hausaufgabe|Hausaufgaben|devoir (à la maison)
+f|Prüfung|Prüfungen|examen
+f|Note|Noten|note
+f|Pause|Pausen|récréation, pause
+m|Stundenplan|Stundenpläne|emploi du temps
+f|Sprache|Sprachen|langue
+n|Wort|Wörter|mot
+m|Satz|Sätze|phrase
+f|Frage|Fragen|question
+f|Antwort|Antworten|réponse
+-|lernen||apprendre
+-|schreiben||écrire
+-|lesen||lire
+-|rechnen||calculer
+-|verstehen||comprendre
+-|fragen||demander
+-|antworten||répondre
+-|wiederholen||répéter
+-|leicht||facile
+-|schwer||difficile
+-|richtig||juste, correct
+-|falsch||faux`],
+['loisirs','Loisirs',`n|Hobby|Hobbys|loisir, passe-temps
+m|Sport||sport
+m|Fußball||football
+n|Spiel|Spiele|jeu, match
+f|Musik||musique
+n|Lied|Lieder|chanson
+m|Film|Filme|film
+n|Kino|Kinos|cinéma
+n|Handy|Handys|téléphone portable
+m|Computer|Computer|ordinateur
+n|Fahrrad|Fahrräder|vélo|das Rad
+n|Schwimmbad|Schwimmbäder|piscine
+n|Wochenende|Wochenenden|week-end
+f|Freizeit||temps libre
+m|Ausflug|Ausflüge|excursion, sortie
+f|Gitarre|Gitarren|guitare
+n|Konzert|Konzerte|concert
+n|Videospiel|Videospiele|jeu vidéo|das Computerspiel
+p|Ferien||vacances (scolaires)
+m|Urlaub|Urlaube|congés, vacances (voyage)
+n|Meer|Meere|mer
+m|Berg|Berge|montagne
+-|spielen||jouer
+-|schwimmen||nager
+-|tanzen||danser
+-|singen||chanter
+-|reisen||voyager
+-|fahren||aller (en véhicule), rouler
+-|laufen||courir
+-|malen||peindre
+-|kochen||cuisiner
+-|fotografieren||photographier
+-|treffen||rencontrer
+-|gern||volontiers (aimer faire)|gerne
+-|lustig||drôle
+-|langweilig||ennuyeux
+-|toll||super, génial
+-|müde||fatigué`],
+['maison','Maison',`n|Haus|Häuser|maison
+f|Wohnung|Wohnungen|appartement
+n|Zimmer|Zimmer|pièce, chambre
+f|Küche|Küchen|cuisine (pièce)
+n|Bad|Bäder|salle de bain|das Badezimmer
+n|Schlafzimmer|Schlafzimmer|chambre à coucher
+n|Wohnzimmer|Wohnzimmer|salon
+m|Garten|Gärten|jardin
+f|Tür|Türen|porte
+n|Fenster|Fenster|fenêtre
+f|Treppe|Treppen|escalier
+n|Bett|Betten|lit
+m|Schrank|Schränke|armoire, placard
+n|Sofa|Sofas|canapé
+f|Lampe|Lampen|lampe
+m|Teppich|Teppiche|tapis
+m|Kühlschrank|Kühlschränke|réfrigérateur
+m|Herd|Herde|cuisinière (appareil)
+m|Spiegel|Spiegel|miroir
+f|Dusche|Duschen|douche
+n|Dach|Dächer|toit
+f|Wand|Wände|mur
+m|Boden|Böden|sol, plancher
+m|Schlüssel|Schlüssel|clé
+n|Bild|Bilder|image, tableau (peint)
+f|Uhr|Uhren|horloge, montre
+m|Fernseher|Fernseher|télévision (appareil)
+f|Toilette|Toiletten|toilettes|das Klo
+m|Balkon|Balkone/Balkons|balcon
+f|Waschmaschine|Waschmaschinen|machine à laver
+-|schlafen||dormir
+-|aufräumen||ranger
+-|putzen||nettoyer
+-|groß||grand
+-|klein||petit
+-|schön||beau
+-|sauber||propre
+-|schmutzig||sale|dreckig`],
+['nourriture','Nourriture',`n|Essen||nourriture, repas
+n|Brot|Brote|pain
+n|Brötchen|Brötchen|petit pain
+f|Butter||beurre
+m|Käse||fromage
+f|Milch||lait
+n|Wasser||eau
+m|Saft|Säfte|jus
+m|Kaffee||café (boisson)
+m|Tee|Tees|thé
+n|Ei|Eier|œuf
+m|Apfel|Äpfel|pomme
+f|Banane|Bananen|banane
+f|Orange|Orangen|orange
+f|Kartoffel|Kartoffeln|pomme de terre
+f|Tomate|Tomaten|tomate
+n|Gemüse||légumes
+n|Obst||fruits
+n|Fleisch||viande
+m|Fisch|Fische|poisson
+n|Hähnchen|Hähnchen|poulet
+p|Nudeln||pâtes
+m|Reis||riz
+f|Suppe|Suppen|soupe
+m|Kuchen|Kuchen|gâteau
+f|Schokolade|Schokoladen|chocolat
+n|Eis||glace (à manger)
+m|Zucker||sucre
+n|Salz||sel
+n|Frühstück||petit-déjeuner
+n|Mittagessen||déjeuner
+n|Abendessen||dîner|das Abendbrot
+m|Teller|Teller|assiette
+f|Gabel|Gabeln|fourchette
+n|Messer|Messer|couteau
+m|Löffel|Löffel|cuillère
+n|Glas|Gläser|verre
+m|Hunger||faim
+m|Durst||soif
+-|essen||manger
+-|trinken||boire
+-|lecker||délicieux, bon`],
+['ville','Ville',`f|Stadt|Städte|ville
+n|Dorf|Dörfer|village
+f|Straße|Straßen|rue
+m|Platz|Plätze|place
+m|Bahnhof|Bahnhöfe|gare
+m|Zug|Züge|train
+m|Bus|Busse|bus
+n|Auto|Autos|voiture
+f|U-Bahn|U-Bahnen|métro
+f|Haltestelle|Haltestellen|arrêt (de bus)
+m|Flughafen|Flughäfen|aéroport
+n|Geschäft|Geschäfte|magasin|der Laden
+m|Supermarkt|Supermärkte|supermarché
+f|Bäckerei|Bäckereien|boulangerie
+f|Apotheke|Apotheken|pharmacie
+n|Krankenhaus|Krankenhäuser|hôpital
+f|Post||poste
+f|Bank|Banken|banque
+f|Kirche|Kirchen|église
+n|Museum|Museen|musée
+m|Park|Parks|parc
+n|Restaurant|Restaurants|restaurant
+n|Hotel|Hotels|hôtel
+f|Brücke|Brücken|pont
+f|Ampel|Ampeln|feu (de circulation)
+m|Markt|Märkte|marché
+f|Polizei||police
+f|Fahrkarte|Fahrkarten|billet, ticket|das Ticket
+-|links||à gauche
+-|rechts||à droite
+-|geradeaus||tout droit
+-|weit||loin
+-|nah||proche|nahe
+-|gehen||aller (à pied)
+-|kaufen||acheter
+-|suchen||chercher
+-|finden||trouver`],
+['meteo','Météo et saisons',`n|Wetter||temps (météo)
+f|Sonne||soleil
+m|Regen||pluie
+m|Schnee||neige
+m|Wind|Winde|vent
+f|Wolke|Wolken|nuage
+n|Gewitter|Gewitter|orage
+m|Nebel||brouillard
+m|Himmel||ciel
+f|Luft||air
+m|Blitz|Blitze|éclair
+m|Mond||lune
+m|Stern|Sterne|étoile
+f|Temperatur|Temperaturen|température
+m|Frühling||printemps
+m|Sommer||été
+m|Herbst||automne
+m|Winter||hiver
+f|Jahreszeit|Jahreszeiten|saison
+-|es regnet||il pleut
+-|es schneit||il neige
+-|die Sonne scheint||le soleil brille
+-|warm||chaud (agréable)
+-|heiß||très chaud, brûlant
+-|kalt||froid
+-|kühl||frais
+-|sonnig||ensoleillé
+-|windig||venteux
+-|bewölkt||nuageux
+-|nass||mouillé
+-|trocken||sec
+-|gut||bon, bien
+-|schlecht||mauvais, mal`],
+['corps','Corps et santé',`m|Körper|Körper|corps
+m|Kopf|Köpfe|tête
+n|Haar|Haare|cheveu
+n|Gesicht|Gesichter|visage
+n|Auge|Augen|œil
+n|Ohr|Ohren|oreille
+f|Nase|Nasen|nez
+m|Mund|Münder|bouche
+m|Zahn|Zähne|dent
+m|Hals|Hälse|cou, gorge
+f|Schulter|Schultern|épaule
+m|Arm|Arme|bras
+f|Hand|Hände|main
+m|Finger|Finger|doigt
+m|Bauch|Bäuche|ventre
+m|Rücken|Rücken|dos
+n|Bein|Beine|jambe
+n|Knie|Knie|genou
+m|Fuß|Füße|pied
+n|Herz|Herzen|cœur
+f|Haut||peau
+m|Arzt|Ärzte|médecin (homme)
+f|Ärztin|Ärztinnen|médecin (femme)
+m|Schmerz|Schmerzen|douleur
+p|Kopfschmerzen||mal de tête
+n|Fieber||fièvre
+f|Erkältung|Erkältungen|rhume
+-|krank||malade
+-|gesund||en bonne santé
+-|wehtun||faire mal|weh tun
+-|sehen||voir
+-|hören||entendre
+-|riechen||sentir (une odeur)`]
+];
+function idMot(m){return 'v-'+plier(m).toLowerCase().replace(/[^a-z0-9]+/g,'_')}
+const MOTS=[];
+for(const [tid,tnom,txt] of THEMES)for(const l of txt.split('\n')){
+  const [g,mot,pl,fr,alts]=l.split('|');
+  let id=idMot(mot);while(MOTS.some(x=>x.id===id))id+='_2';
+  MOTS.push({id,type:'voc',theme:tid,module:'voc-'+tid,g,mot,pl:pl||'',fr,alts:alts?alts.split(';'):[],
+    nom:(g==='-'?mot:ART[g]+' '+mot)+' ('+fr+')'});
+}
+
+/* Grammaire : chaque regle = un element. ex : ['e',question,reponses|,explication] ['o',phrase|variantes,francais] ['t',francais,reponses|,explication] */
+const MODULES=[
+{id:'art',nom:'Articles et pluriels',regles:[
+ {id:'r-art-genre',titre:'der, die, das : trois genres',regle:["Un nom allemand est masculin (der), féminin (die) ou neutre (das).","Le genre ne suit pas toujours le français : das Mädchen (la jeune fille) est neutre, die Sonne (le soleil) est féminin.","Apprends toujours le nom AVEC son article.","Au pluriel, l'article est toujours die."],
+  ex:[['e','___ Tisch (la table)','der','Tisch est masculin : der Tisch.'],['e','___ Lampe (la lampe)','die','die Lampe : féminin.'],['e','___ Buch (le livre)','das','das Buch : neutre.'],['e','___ Mädchen (la jeune fille)','das','Les mots en -chen sont neutres : das Mädchen.'],['e','___ Sonne (le soleil)','die','die Sonne est féminin, le contraire du français.'],['e','___ Mond (la lune)','der','der Mond est masculin, le contraire du français.'],['e','___ Auto (la voiture)','das','das Auto : neutre.'],['e','Pluriel : ___ Kinder (les enfants)','die','Au pluriel, toujours die.'],['t','Le livre et la table.','Das Buch und der Tisch','das Buch (neutre), der Tisch (masculin).']],
+  qcm:[['Quel article pour « Haus » (maison) ?',['der','die','das'],2],['Au pluriel, l\'article est toujours…',['der','die','das'],1]]},
+ {id:'r-art-ein',titre:'ein, eine : un, une',regle:["L'article indéfini : ein (masculin), eine (féminin), ein (neutre).","ein Hund, eine Katze, ein Kind.","Pas d'article au pluriel : « des enfants » = Kinder."],
+  ex:[['e','Das ist ___ Hund. (un chien)','ein','Hund est masculin : ein Hund.'],['e','Das ist ___ Katze. (un chat)','eine','Katze est féminin : eine Katze.'],['e','Das ist ___ Haus. (une maison)','ein','Haus est neutre : ein Haus.'],['e','Das ist ___ Tasche. (un sac)','eine','die Tasche → eine Tasche.'],['e','Das ist ___ Heft. (un cahier)','ein','das Heft → ein Heft.'],['t','C\'est une pomme.','Das ist ein Apfel','der Apfel est masculin → ein Apfel.'],['t','C\'est une école.','Das ist eine Schule','die Schule → eine Schule.']],
+  qcm:[['« une fenêtre » (das Fenster) :',['ein Fenster','eine Fenster','einen Fenster'],0]]},
+ {id:'r-art-indices',titre:'Deviner le genre',regle:["Certaines terminaisons donnent le genre :","-ung, -heit, -keit, -ion, -schaft → die (die Zeitung, die Station).","-chen, -lein → das (das Brötchen).","-er pour une personne, -ling → der (der Lehrer). Beaucoup de mots en -e sont féminins (die Lampe)."],
+  ex:[['e','___ Zeitung (le journal)','die','-ung → die.'],['e','___ Brötchen (le petit pain)','das','-chen → das.'],['e','___ Freiheit (la liberté)','die','-heit → die.'],['e','___ Station (la station)','die','-ion → die.'],['e','___ Lehrer (le professeur)','der','-er pour une personne → der.'],['e','___ Wohnung (l\'appartement)','die','-ung → die.'],['e','___ Häuschen (la maisonnette)','das','-chen → das.'],['e','___ Freundschaft (l\'amitié)','die','-schaft → die.']],
+  qcm:[['« Übung » (exercice) :',['der Übung','die Übung','das Übung'],1]]},
+ {id:'r-art-pluriel',titre:'Les pluriels courants',regle:["Il y a 5 grandes façons de faire le pluriel :","-e : der Tisch → die Tische (parfois avec ä/ö/ü : der Stuhl → die Stühle).","-(e)n : die Frau → die Frauen, die Lampe → die Lampen (presque tous les féminins).","-er avec ä/ö/ü : das Buch → die Bücher, das Kind → die Kinder.","-s : das Auto → die Autos ; rien : der Lehrer → die Lehrer (parfois avec Umlaut : der Vater → die Väter)."],
+  ex:[['e','das Buch → die ___','Bücher','-er avec Umlaut : Bücher.'],['e','der Tisch → die ___','Tische','-e : Tische.'],['e','die Frau → die ___','Frauen','Féminin → -en : Frauen.'],['e','das Auto → die ___','Autos','-s : Autos.'],['e','das Kind → die ___','Kinder','-er : Kinder.'],['e','der Stuhl → die ___','Stühle','-e avec Umlaut : Stühle.'],['e','der Lehrer → die ___','Lehrer','Mots en -er : pas de changement.'],['e','die Katze → die ___','Katzen','Féminin en -e → -n : Katzen.'],['e','der Apfel → die ___','Äpfel','Pas de terminaison, mais un Umlaut : Äpfel.'],['e','das Haus → die ___','Häuser','-er avec Umlaut : Häuser.']],
+  qcm:[['Pluriel de « die Lampe » :',['die Lampes','die Lampen','die Lämpe'],1]]}
+]},
+{id:'pron',nom:'Pronoms personnels',regles:[
+ {id:'r-pron-sujet',titre:'ich, du, er, sie, es…',regle:["ich (je), du (tu), er (il), sie (elle), es (neutre), wir (nous), ihr (vous, plusieurs amis), sie (ils/elles), Sie (vous de politesse, toujours avec majuscule).","du et ihr : pour la famille, les amis, les jeunes.","Sie : pour un adulte qu'on vouvoie (professeur, voisin)."],
+  ex:[['e','___ bin müde. (je)','Ich','je = ich.'],['e','___ wohnen in Lyon. (nous)','Wir','nous = wir.'],['e','Wohnst ___ in Paris? (tu)','du','tu = du.'],['e','___ seid nett. (vous, des amis)','Ihr','vous (plusieurs amis) = ihr : ihr seid.'],['e','Kommen ___ aus Frankreich, Frau Weber? (vous, politesse)','Sie','Politesse : Sie, toujours avec majuscule.'],['e','Das ist Paul. ___ ist 15.','Er','Paul = il = er.'],['e','Das ist Anna. ___ ist 16.','Sie','Anna = elle = sie.'],['e','Tom und Lea? ___ spielen Fußball. (ils)','Sie','ils/elles = sie, verbe en -en.'],['t','Nous sommes amis.','Wir sind Freunde','wir sind = nous sommes.']],
+  qcm:[['« vous » à un professeur :',['ihr','Sie','du'],1]]},
+ {id:'r-pron-3e',titre:'er, sie, es pour les choses',regle:["er, sie, es remplacent aussi les CHOSES, selon leur genre allemand.","der Tisch → er ; die Lampe → sie ; das Buch → es.","Au pluriel : sie (die Bücher → sie)."],
+  ex:[['e','Der Tisch ist neu. → ___ ist neu.','Er','der Tisch → er.'],['e','Die Lampe ist kaputt. → ___ ist kaputt.','Sie','die Lampe → sie.'],['e','Das Auto ist rot. → ___ ist rot.','Es','das Auto → es.'],['e','Der Kuchen ist lecker. → ___ ist lecker.','Er','der Kuchen → er.'],['e','Die Kinder spielen. → ___ spielen.','Sie','pluriel → sie.'],['e','Das Buch ist spannend. → ___ ist spannend.','Es','das Buch → es.'],['e','Die Suppe ist heiß. → ___ ist heiß.','Sie','die Suppe → sie.']],
+  qcm:[['« Der Film ist gut. » → … ist gut.',['Er','Sie','Es'],0]]}
+]},
+{id:'pres',nom:'Le présent',regles:[
+ {id:'r-pres-reg',titre:'Verbes réguliers',regle:["On enlève -en de l'infinitif (spielen → spiel-) et on ajoute : ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en.","ich spiele, du spielst, er spielt, wir spielen, ihr spielt, sie spielen.","Radical en -t ou -d : on ajoute un e (du arbeitest, er findet). Radical en -s, -ß, -z : du heißt, du tanzt."],
+  ex:[['e','ich ___ (spielen)','spiele','ich → -e.'],['e','du ___ (wohnen)','wohnst','du → -st.'],['e','er ___ (lernen)','lernt','er → -t.'],['e','wir ___ (machen)','machen','wir → -en.'],['e','ihr ___ (kochen)','kocht','ihr → -t.'],['e','sie (ils) ___ (hören)','hören','sie (pluriel) → -en.'],['e','du ___ (arbeiten)','arbeitest','Radical en -t : du arbeitest.'],['e','er ___ (finden)','findet','Radical en -d : er findet.'],['e','du ___ (heißen)','heißt','Radical en -ß : du heißt (pas de s en plus).'],['t','Elle habite à Lyon.','Sie wohnt in Lyon','sie (elle) → wohnt.']],
+  qcm:[['du … (spielen)',['spielt','spielst','spiele'],1]]},
+ {id:'r-pres-sein',titre:'sein (être)',regle:["sein est irrégulier, à connaître par cœur :","ich bin, du bist, er/sie/es ist,","wir sind, ihr seid, sie/Sie sind."],
+  ex:[['e','Ich ___ 15 Jahre alt. (sein)','bin','ich bin.'],['e','Du ___ nett. (sein)','bist','du bist.'],['e','Er ___ krank. (sein)','ist','er ist.'],['e','Wir ___ Freunde. (sein)','sind','wir sind.'],['e','Ihr ___ müde. (sein)','seid','ihr seid (avec d ; seit avec t veut dire « depuis »).'],['e','Sie (ils) ___ in Berlin. (sein)','sind','sie sind.'],['t','Je suis fatigué.','Ich bin müde','ich bin.'],['t','Tu es grand.','Du bist groß','du bist.']],
+  qcm:[['wir … (sein)',['sind','seid','ist'],0]]},
+ {id:'r-pres-haben',titre:'haben (avoir)',regle:["haben (avoir) :","ich habe, du hast, er/sie/es hat,","wir haben, ihr habt, sie/Sie haben.","Attention : du hast, er hat (pas de b)."],
+  ex:[['e','Ich ___ einen Bruder. (haben)','habe','ich habe.'],['e','Du ___ Hunger. (haben)','hast','du hast : pas de b.'],['e','Sie (elle) ___ eine Katze. (haben)','hat','er/sie/es hat.'],['e','Wir ___ Zeit. (haben)','haben','wir haben.'],['e','Ihr ___ Glück. (haben)','habt','ihr habt.'],['t','J\'ai faim.','Ich habe Hunger','« avoir faim » = Hunger haben.'],['t','Il a un chien.','Er hat einen Hund','einen : accusatif masculin.']],
+  qcm:[['er … (haben)',['habt','hat','hast'],1]]},
+ {id:'r-pres-e',titre:'Verbes forts e → i / ie',regle:["Certains verbes changent de voyelle avec du et er/sie/es seulement :","e → i : sprechen → du sprichst, er spricht ; essen → du isst, er isst ; geben → er gibt ; nehmen → du nimmst, er nimmt ; helfen → er hilft.","e → ie : sehen → du siehst, er sieht ; lesen → du liest, er liest.","ich, wir, ihr, sie gardent le e : ich spreche, wir essen."],
+  ex:[['e','du ___ (sprechen)','sprichst','sprechen : du sprichst.'],['e','er ___ (essen)','isst','essen : er isst.'],['e','sie (elle) ___ (lesen)','liest','lesen : sie liest.'],['e','du ___ (nehmen)','nimmst','nehmen : du nimmst (deux m).'],['e','er ___ (sehen)','sieht','sehen : er sieht.'],['e','es ___ (geben)','gibt','es gibt = il y a.'],['e','du ___ (helfen)','hilfst','helfen : du hilfst.'],['e','wir ___ (essen)','essen','Piège : avec wir, pas de changement.'],['e','ich ___ (sprechen)','spreche','Piège : avec ich, pas de changement.'],['t','Il parle allemand.','Er spricht Deutsch','sprechen : er spricht.']],
+  qcm:[['er … (sprechen)',['sprecht','spricht','sprechet'],1]]},
+ {id:'r-pres-a',titre:'Verbes forts a → ä',regle:["D'autres verbes changent avec du et er/sie/es :","a → ä : fahren → du fährst, er fährt ; schlafen → du schläfst, er schläft ; tragen → er trägt ; waschen → du wäschst, er wäscht.","au → äu : laufen → du läufst, er läuft.","ihr ne change pas : ihr fahrt."],
+  ex:[['e','du ___ (fahren)','fährst','fahren : du fährst.'],['e','er ___ (schlafen)','schläft','schlafen : er schläft.'],['e','sie (elle) ___ (laufen)','läuft','laufen : sie läuft.'],['e','ihr ___ (fahren)','fahrt','Piège : avec ihr, pas de changement.'],['e','er ___ (tragen)','trägt','tragen : er trägt.'],['e','du ___ (waschen)','wäschst','waschen : du wäschst.'],['e','du ___ (schlafen)','schläfst','schlafen : du schläfst.'],['t','Elle va à Berlin en train.','Sie fährt mit dem Zug nach Berlin','fahren : sie fährt ; mit + datif : mit dem Zug.']],
+  qcm:[['du … (fahren)',['fahrst','fährst','fährt'],1]]}
+]},
+{id:'num',nom:'Nombres, heure, jours, mois',regles:[
+ {id:'r-num-20',titre:'Nombres de 0 à 20',regle:["0 null, 1 eins, 2 zwei, 3 drei, 4 vier, 5 fünf, 6 sechs, 7 sieben, 8 acht, 9 neun, 10 zehn,","11 elf, 12 zwölf, 13 dreizehn, 14 vierzehn, 15 fünfzehn,","16 sechzehn (sans s), 17 siebzehn (sans en), 18 achtzehn, 19 neunzehn, 20 zwanzig."],
+  ex:[['e','16 en lettres','sechzehn','sechs perd son s : sechzehn.'],['e','17 en lettres','siebzehn','sieben perd en : siebzehn.'],['e','12 en lettres','zwölf','12 = zwölf.'],['e','11 en lettres','elf','11 = elf.'],['e','13 en lettres','dreizehn','13 = drei + zehn.'],['e','7 en lettres','sieben','7 = sieben.'],['e','20 en lettres','zwanzig','20 = zwanzig.'],['e','15 en lettres','fünfzehn','15 = fünf + zehn.'],['e','2 en lettres','zwei','2 = zwei.']],
+  qcm:[['12 :',['zwölf','zweizehn','elf'],0]]},
+ {id:'r-num-100',titre:'Nombres de 21 à 100',regle:["On dit l'unité d'abord : 21 = einundzwanzig (un-et-vingt), 35 = fünfunddreißig.","Dizaines : zwanzig, dreißig (avec ß), vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig, hundert.","Tout s'écrit en un seul mot."],
+  ex:[['e','21 en lettres','einundzwanzig','Dans un nombre composé, 1 = ein (pas eins).'],['e','34 en lettres','vierunddreißig','4 + und + 30.'],['e','47 en lettres','siebenundvierzig','7 + und + 40.'],['e','60 en lettres','sechzig','60 = sechzig (sans s).'],['e','70 en lettres','siebzig','70 = siebzig (sans en).'],['e','58 en lettres','achtundfünfzig','8 + und + 50.'],['e','99 en lettres','neunundneunzig','9 + und + 90.'],['e','100 en lettres','hundert|einhundert','100 = hundert.'],['e','30 en lettres','dreißig','30 = dreißig, avec ß (pas z).']],
+  qcm:[['25 :',['zwanzigfünf','fünfundzwanzig','fünfzwanzig'],1]]},
+ {id:'r-num-heure',titre:'L\'heure',regle:["Wie spät ist es? = Quelle heure est-il ? → Es ist drei Uhr.","Viertel nach drei = 3 h 15 ; Viertel vor vier = 3 h 45 ; zehn nach drei = 3 h 10 ; zehn vor vier = 3 h 50.","PIÈGE : halb vier = 3 h 30 (la demie AVANT quatre heures).","um = à : um acht Uhr = à 8 heures."],
+  ex:[['e','3 h 30 (familier) : Es ist halb ___','vier','halb vier = la demie avant 4 h = 3 h 30.'],['e','8 h 15 : Es ist Viertel nach ___','acht','Viertel nach acht = 8 h 15.'],['e','6 h 45 : Es ist Viertel vor ___','sieben','Viertel vor sieben = 6 h 45.'],['e','2 h 30 (familier) : Es ist halb ___','drei','halb drei = 2 h 30.'],['e','10 h 00 : Es ist zehn ___','Uhr','Heure pile : zehn Uhr.'],['e','9 h 50 : Es ist zehn vor ___','zehn','zehn vor zehn = 9 h 50.'],['e','Le cours commence à 8 h : Der Unterricht beginnt ___ acht Uhr.','um','à (heure) = um.'],['e','5 h 10 : Es ist zehn ___ fünf','nach','zehn nach fünf = 5 h 10.'],['t','Il est trois heures.','Es ist drei Uhr','Es ist … Uhr.']],
+  qcm:[['halb sieben =',['7 h 30','6 h 30','6 h 07'],1]]},
+ {id:'r-num-jours',titre:'Les jours',regle:["Montag (lundi), Dienstag (mardi), Mittwoch (mercredi), Donnerstag (jeudi), Freitag (vendredi), Samstag (samedi), Sonntag (dimanche).","Tous masculins : der Montag. Majuscule, comme tous les noms.","« lundi » (quand ?) = am Montag. « le week-end » = am Wochenende."],
+  ex:[['e','lundi','Montag','lundi = Montag.'],['e','mercredi','Mittwoch','mercredi = Mittwoch (le milieu de la semaine).'],['e','jeudi','Donnerstag','jeudi = Donnerstag.'],['e','mardi','Dienstag','mardi = Dienstag.'],['e','dimanche','Sonntag','dimanche = Sonntag (jour du soleil).'],['e','samedi','Samstag|Sonnabend','samedi = Samstag.'],['e','vendredi','Freitag','vendredi = Freitag.'],['e','Lundi, je vais à l\'école : ___ Montag gehe ich in die Schule.','Am','Pour un jour : am (an + dem).'],['t','Mardi, je joue au foot.','Am Dienstag spiele ich Fußball|Ich spiele am Dienstag Fußball','am Dienstag ; verbe en 2e position.']],
+  qcm:[['Donnerstag =',['mardi','jeudi','samedi'],1]]},
+ {id:'r-num-mois',titre:'Les mois',regle:["Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember.","Tous masculins : der Mai.","« en mai » = im Mai. Juni (juin) et Juli (juillet) se ressemblent : à l'oral on dit parfois « Juno » et « Julei » pour les distinguer."],
+  ex:[['e','mars','März','mars = März.'],['e','décembre','Dezember','décembre = Dezember (avec z).'],['e','juillet','Juli','juillet = Juli (l comme juillet).'],['e','juin','Juni','juin = Juni (n comme juin).'],['e','janvier','Januar','janvier = Januar.'],['e','octobre','Oktober','octobre = Oktober (avec k).'],['e','février','Februar','février = Februar.'],['e','Mein Geburtstag ist ___ Mai. (en)','im','en (mois) = im.'],['t','Mon anniversaire est en juin.','Mein Geburtstag ist im Juni','im Juni = en juin.']],
+  qcm:[['März =',['mai','mars','mardi'],1]]}
+]},
+{id:'ordre',nom:'Place du verbe',regles:[
+ {id:'r-ord-v2',titre:'Le verbe en 2e position',regle:["Dans une phrase normale, le verbe conjugué est TOUJOURS en 2e position.","Si la phrase commence par autre chose que le sujet (Heute, Am Montag, Dann…), le sujet passe juste APRÈS le verbe : c'est l'inversion.","Ich spiele heute Fußball. → Heute spiele ich Fußball."],
+  ex:[['o','Heute spiele ich Fußball|Ich spiele heute Fußball','Aujourd\'hui, je joue au foot.'],['o','Am Montag gehe ich ins Kino|Ich gehe am Montag ins Kino','Lundi, je vais au cinéma.'],['o','Dann essen wir Pizza|Wir essen dann Pizza','Ensuite, nous mangeons une pizza.'],['o','Morgen fährt mein Vater nach Berlin|Mein Vater fährt morgen nach Berlin','Demain, mon père va à Berlin.'],['e','Heute ___ ich Hausaufgaben. (machen)','mache','Verbe en 2e position, puis le sujet.'],['e','Am Wochenende ___ wir Oma. (besuchen)','besuchen','Verbe en 2e position, puis le sujet : besuchen wir.'],['t','Aujourd\'hui, je suis fatigué.','Heute bin ich müde|Ich bin heute müde','Heute en 1er → verbe en 2e → sujet.'],['t','Le soir, nous regardons un film.','Am Abend sehen wir einen Film|Abends sehen wir einen Film|Wir sehen am Abend einen Film|Wir sehen abends einen Film|Am Abend schauen wir einen Film|Abends schauen wir einen Film|Am Abend sehen wir einen Film an|Abends sehen wir einen Film an','Am Abend en 1er → verbe → sujet.']],
+  qcm:[['Quelle phrase est correcte ?',['Morgen ich spiele Tennis.','Morgen spiele ich Tennis.','Morgen spiele Tennis ich.'],1]]},
+ {id:'r-ord-2v',titre:'Deux verbes : le 2e va à la fin',regle:["Avec un modal (können, müssen…) ou au passé composé, la phrase a deux verbes.","Le verbe conjugué reste en 2e position, l'infinitif ou le participe va à la FIN.","Ich kann heute nicht kommen. Ich habe gestern Pizza gegessen."],
+  ex:[['o','Ich kann heute nicht kommen|Heute kann ich nicht kommen','Je ne peux pas venir aujourd\'hui.'],['o','Wir haben gestern Pizza gegessen|Gestern haben wir Pizza gegessen','Hier, nous avons mangé une pizza.'],['o','Ich muss mein Zimmer aufräumen','Je dois ranger ma chambre.'],['o','Er will am Samstag Fußball spielen|Am Samstag will er Fußball spielen','Il veut jouer au foot samedi.'],['t','Je peux nager.','Ich kann schwimmen','Modal en 2e, infinitif à la fin.'],['t','J\'ai acheté un livre.','Ich habe ein Buch gekauft','habe en 2e, participe à la fin.']],
+  qcm:[['Quelle phrase est correcte ?',['Ich kann gut schwimmen.','Ich kann schwimmen gut.','Ich schwimmen kann gut.'],0]]},
+ {id:'r-ord-sub',titre:'dass, weil, wenn : verbe à la fin',regle:["Après dass (que), weil (parce que), wenn (si, quand), le verbe conjugué va à la FIN.","On met une virgule avant.","Ich bleibe zu Hause, weil es regnet.","Wenn ich Zeit habe, komme ich. (la phrase continue avec le verbe)"],
+  ex:[['e','Ich bleibe zu Hause, weil ich krank ___. (sein)','bin','Après weil, le verbe va à la fin.'],['e','Ich glaube, dass er Recht ___. (haben)','hat','Après dass, le verbe va à la fin.'],['e','Wenn es ___, gehen wir ins Kino. (regnen)','regnet','Wenn… : verbe à la fin ; puis la suite commence par le verbe : gehen wir.'],['o','Ich lerne Deutsch, weil ich nach Berlin fahren will','J\'apprends l\'allemand parce que je veux aller à Berlin.'],['o','Ich weiß, dass du müde bist','Je sais que tu es fatigué.'],['o','Er kommt nicht, weil er krank ist','Il ne vient pas parce qu\'il est malade.'],['t','Je reste à la maison parce qu\'il pleut.','Ich bleibe zu Hause, weil es regnet|Ich bleibe daheim, weil es regnet','weil → verbe (regnet) à la fin.']],
+  qcm:[['… weil …',['weil ich habe Hunger','weil ich Hunger habe','weil habe ich Hunger'],1]]}
+]},
+{id:'neg',nom:'nicht et kein',regles:[
+ {id:'r-neg-kein',titre:'kein : pas de, pas un',regle:["kein remplace ein (ou rien) devant un nom : Ich habe einen Hund → Ich habe keinen Hund.","kein se décline comme ein : kein (masculin, neutre), keine (féminin et pluriel), keinen (masculin à l'accusatif).","Ich habe keine Zeit. Das ist kein Problem."],
+  ex:[['e','Ich habe ___ Zeit. (pas de ; die Zeit)','keine','Féminin → keine.'],['e','Das ist ___ Hund. (pas un)','kein','Masculin, nominatif → kein.'],['e','Ich habe ___ Bruder. (pas de)','keinen','der Bruder à l\'accusatif → keinen.'],['e','Wir haben heute ___ Hausaufgaben. (pas de ; pluriel)','keine','Pluriel → keine.'],['e','Er trinkt ___ Kaffee. (pas de ; der Kaffee)','keinen','Masculin à l\'accusatif → keinen.'],['e','Das ist ___ Problem. (pas un ; das Problem)','kein','Neutre → kein.'],['t','Je n\'ai pas de chien.','Ich habe keinen Hund','der Hund, accusatif → keinen.'],['t','Nous n\'avons pas de temps.','Wir haben keine Zeit','die Zeit → keine.']],
+  qcm:[['Je n\'ai pas de sœur :',['Ich habe nicht Schwester.','Ich habe keine Schwester.','Ich habe kein Schwester.'],1]]},
+ {id:'r-neg-nicht',titre:'nicht : ne… pas',regle:["nicht nie un verbe, un adjectif, ou un nom déjà précis (avec der/die/das, mein…).","Place : en général à la fin (Ich komme heute nicht.), mais AVANT un adjectif (nicht müde), une préposition (nicht ins Kino) ou le verbe de la fin (nicht schwimmen).","nicht ou kein ? kein devant un nom sans article ou avec ein ; nicht partout ailleurs."],
+  ex:[['e','Ich bin ___ müde. (pas)','nicht','Devant un adjectif → nicht.'],['e','Das ist ___ Auto. (pas une voiture)','kein','Nom avec ein → kein.'],['e','Das ist ___ mein Auto. (pas ma voiture)','nicht','Nom avec mein → nicht.'],['e','Ich spiele heute ___. (pas)','nicht','On nie le verbe → nicht à la fin.'],['e','Er hat ___ Geld. (pas d\'argent)','kein','Nom sans article → kein.'],['o','Ich komme heute nicht|Heute komme ich nicht','Je ne viens pas aujourd\'hui.'],['o','Ich kann nicht schwimmen','Je ne sais pas nager.'],['o','Wir gehen nicht ins Kino','Nous n\'allons pas au cinéma.'],['t','Je ne suis pas fatigué.','Ich bin nicht müde','nicht devant l\'adjectif.']],
+  qcm:[['Ce n\'est pas bon :',['Das ist kein gut.','Das ist nicht gut.','Das nicht ist gut.'],1]]}
+]},
+{id:'wq',nom:'Les questions (W-Fragen)',regles:[
+ {id:'r-wq-mots',titre:'Les mots interrogatifs',regle:["wer = qui ; was = quoi, que ; wo = où (lieu) ; woher = d'où ; wohin = où (direction).","wann = quand ; wie = comment ; warum = pourquoi ; wie viel = combien ; wie alt = quel âge.","Ils commencent tous par W : ce sont les W-Fragen."],
+  ex:[['e','___ wohnst du? — In Paris.','Wo','Lieu → wo.'],['e','___ kommst du? — Aus Frankreich.','Woher','Origine → woher.'],['e','___ heißt du? — Paul.','Wie','Wie heißt du ? = Comment t\'appelles-tu ?'],['e','___ ist das? — Meine Schwester.','Wer','Une personne → wer.'],['e','___ machst du? — Ich lese.','Was','Une chose, une action → was.'],['e','___ kommst du? — Morgen.','Wann','Un moment → wann.'],['e','___ bist du müde? — Weil ich spät ins Bett gegangen bin.','Warum','Réponse avec weil → warum.'],['e','___ fährst du? — Nach Berlin.','Wohin','Direction → wohin.'],['e','___ alt bist du? — 15.','Wie','quel âge = wie alt.'],['e','___ kostet das? — 3 Euro.','Wie viel|Was','combien = wie viel (on dit aussi : Was kostet das ?).']],
+  qcm:[['« pourquoi » :',['warum','wann','wer'],0]]},
+ {id:'r-wq-ordre',titre:'Poser une question',regle:["Question avec un mot en W : mot interrogatif + verbe + sujet : Wo wohnst du?","Question oui/non : le verbe en PREMIER : Spielst du Fußball? Hast du Zeit?","Réponse : Ja… / Nein… (Doch = si, après une question négative)."],
+  ex:[['o','Wo wohnst du','Où habites-tu ?'],['o','Spielst du gern Fußball|Spielst du Fußball gern','Aimes-tu jouer au foot ?'],['o','Wann beginnt der Film','Quand commence le film ?'],['o','Hast du heute Zeit','As-tu du temps aujourd\'hui ?'],['t','Comment t\'appelles-tu ?','Wie heißt du','Wie + verbe + sujet.'],['t','As-tu un frère ?','Hast du einen Bruder','Question oui/non : verbe en premier ; einen (accusatif).'],['t','Où est la gare ?','Wo ist der Bahnhof','der Bahnhof = la gare.']],
+  qcm:[['Question oui/non correcte :',['Du hast Zeit?','Hast du Zeit?','Zeit hast du?'],1]]}
+]},
+{id:'cas',nom:'Nominatif, accusatif, datif',regles:[
+ {id:'r-cas-acc',titre:'Accusatif : den, einen',regle:["Le complément d'objet direct (ce qu'on voit, a, achète…) est à l'accusatif.","Seul le MASCULIN change : der → den, ein → einen, kein → keinen.","Féminin, neutre et pluriel ne changent pas : Ich sehe die Katze, das Haus, die Kinder.","Verbes courants : haben, sehen, kaufen, essen, trinken, brauchen, es gibt."],
+  ex:[['e','Ich habe ___ Bruder. (un)','einen','der Bruder → einen Bruder.'],['e','Ich sehe ___ Mann. (le)','den','der Mann → den Mann.'],['e','Ich kaufe ___ Apfel. (une pomme)','einen','der Apfel → einen Apfel.'],['e','Ich nehme ___ Suppe. (la)','die','Féminin : pas de changement.'],['e','Wir besuchen ___ Museum. (le)','das','Neutre : pas de changement.'],['e','Er trinkt ___ Kaffee. (le)','den','der Kaffee → den Kaffee.'],['e','Hast du ___ Hund? (un)','einen','der Hund → einen Hund.'],['e','Hier gibt es ___ Park. (un)','einen','es gibt + accusatif.'],['t','Je vois le chien.','Ich sehe den Hund','der Hund → den Hund.']],
+  qcm:[['Ich brauche … Stift. (un)',['ein','einen','einem'],1]]},
+ {id:'r-cas-dat',titre:'Datif : dem, der, einem',regle:["Le datif s'emploie après mit, bei, zu, von, aus, nach, seit, et pour « à qui » (Ich helfe dem Mann).","der → dem, die → der, das → dem, pluriel die → den (+ n au nom : mit den Kindern).","ein → einem, eine → einer."],
+  ex:[['e','Ich fahre mit ___ Bus. (le)','dem','mit + datif : der Bus → dem Bus.'],['e','Ich wohne bei ___ Tante. (la ; die Tante)','der','Datif féminin : der.'],['e','Ich spiele mit ___ Kind. (l\' ; das Kind)','dem','Datif neutre : dem.'],['e','Er kommt aus ___ Schule. (l\' ; die Schule)','der','aus + datif ; féminin → der.'],['e','Ich helfe ___ Mann. (l\')','dem','helfen + datif.'],['e','Ich spiele mit ___ Kindern. (les)','den','Datif pluriel : den + n.'],['e','Ich gehe mit ___ Freundin ins Kino. (une)','einer','Datif féminin : einer.'],['e','Er fährt mit ___ Fahrrad. (le ; das Fahrrad)','dem','mit + datif ; neutre → dem.'],['t','Je vais à l\'école en bus.','Ich fahre mit dem Bus zur Schule|Ich fahre mit dem Bus in die Schule|Ich fahre zur Schule mit dem Bus','mit dem Bus (datif).']],
+  qcm:[['mit … Freund (le)',['der','den','dem'],2]]},
+ {id:'r-cas-prep',titre:'Prépositions et contractions',regle:["+ accusatif : für, ohne, durch, gegen, um.","+ datif : mit, bei, zu, von, aus, nach, seit.","Contractions : zu + dem = zum, zu + der = zur, in + dem = im, in + das = ins, an + dem = am, von + dem = vom.","in : là où on est (wo?) → datif : im Kino ; là où on va (wohin?) → accusatif : ins Kino."],
+  ex:[['e','Das Geschenk ist für ___ Vater. (le)','den','für + accusatif.'],['e','Ich gehe ___ Arzt. (chez le ; zu + dem)','zum','zu + dem = zum.'],['e','Ich gehe ___ Schule. (à l\' ; zu + der)','zur','zu + der = zur.'],['e','Ich gehe ohne ___ Hund. (le)','den','ohne + accusatif.'],['e','Ich bin ___ Kino. (au : j\'y suis)','im','Là où on est → datif : im.'],['e','Ich gehe ___ Kino. (au : j\'y vais)','ins','Là où on va → accusatif : ins.'],['e','Ich wohne seit ___ Jahr hier. (un ; das Jahr)','einem','seit + datif.'],['e','Das ist ein Geschenk ___ meiner Mutter. (de)','von','von = de (la part de).'],['t','Je vais au cinéma.','Ich gehe ins Kino','in + das = ins (on y va).']],
+  qcm:[['für … Bruder (le)',['der','den','dem'],1]]},
+ {id:'r-cas-pron',titre:'Pronoms : mich, mir…',regle:["Accusatif : mich, dich, ihn, sie, es, uns, euch, sie/Sie.","Datif : mir, dir, ihm, ihr, ihm, uns, euch, ihnen/Ihnen.","Ich sehe dich (accusatif). Ich helfe dir (datif). Wie geht es dir?"],
+  ex:[['e','Ich liebe ___. (toi)','dich','lieben + accusatif : dich.'],['e','Siehst du ___? (moi)','mich','sehen + accusatif : mich.'],['e','Ich kenne ___ nicht. (lui, Paul)','ihn','Accusatif masculin : ihn.'],['e','Er besucht ___ morgen. (nous)','uns','nous = uns.'],['e','Wie geht es ___? (toi)','dir','Wie geht es dir ? (datif).'],['e','Es geht ___ gut. (moi)','mir','Es geht mir gut (datif).'],['e','Ich helfe ___. (lui)','ihm','helfen + datif : ihm.'],['e','Ich gebe ___ das Buch. (à elle)','ihr','à elle = ihr (datif).'],['e','Das Handy gehört ___. (à nous)','uns','gehören + datif : uns.'],['t','Je t\'aime.','Ich liebe dich|Ich hab dich lieb|Ich habe dich lieb','lieben + accusatif : dich.']],
+  qcm:[['Wie geht es … ? (toi)',['dich','dir','du'],1]]}
+]},
+{id:'mod',nom:'Les verbes de modalité',regles:[
+ {id:'r-mod-1',titre:'können, müssen, dürfen',regle:["Les modaux : ich et er/sie/es ont la même forme, SANS -t.","können (pouvoir, savoir faire) : ich kann, du kannst, er kann, wir können, ihr könnt, sie können.","müssen (devoir) : ich muss, du musst, er muss, wir müssen, ihr müsst, sie müssen.","dürfen (avoir le droit) : ich darf, du darfst, er darf, wir dürfen, ihr dürft, sie dürfen."],
+  ex:[['e','Ich ___ gut schwimmen. (können)','kann','ich kann.'],['e','Du ___ Hausaufgaben machen. (müssen)','musst','du musst.'],['e','Er ___ heute nicht kommen. (können)','kann','er kann : pas de -t.'],['e','Wir ___ hier nicht rauchen. (dürfen)','dürfen','wir dürfen.'],['e','Ihr ___ jetzt gehen. (dürfen)','dürft','ihr dürft.'],['e','Sie (elle) ___ arbeiten. (müssen)','muss','er/sie/es muss : pas de -t.'],['e','___ du Gitarre spielen? (können)','Kannst','du kannst ; question : verbe en premier.'],['e','Ihr ___ leise sein. (müssen)','müsst','ihr müsst.']],
+  qcm:[['er … (können)',['kannt','kann','könnt'],1]]},
+ {id:'r-mod-2',titre:'wollen, sollen, möchte',regle:["wollen (vouloir) : ich will, du willst, er will, wir wollen, ihr wollt, sie wollen.","sollen (devoir, on me l'a demandé) : ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen.","möchte (je voudrais, poli) : ich möchte, du möchtest, er möchte, wir möchten, ihr möchtet, sie möchten."],
+  ex:[['e','Ich ___ ein Eis. (möchte)','möchte','ich möchte.'],['e','Er ___ Arzt werden. (wollen)','will','er will : pas de -t.'],['e','Du ___ dein Zimmer aufräumen. (sollen)','sollst','du sollst.'],['e','Wir ___ ins Kino gehen. (wollen)','wollen','wir wollen.'],['e','___ du etwas trinken? (möchte)','Möchtest','du möchtest ; question : verbe en premier.'],['e','Ihr ___ pünktlich sein. (sollen)','sollt','ihr sollt.'],['e','Sie (elle) ___ nach Berlin fahren. (wollen)','will','sie will.'],['t','Je voudrais un café.','Ich möchte einen Kaffee|Ich hätte gern einen Kaffee|Ich hätte gerne einen Kaffee','möchte + accusatif : einen Kaffee.']],
+  qcm:[['du … (wollen)',['willst','wollst','wilst'],0]]},
+ {id:'r-mod-sens',titre:'Le bon modal, à la bonne place',regle:["Le modal est en 2e position, l'infinitif à la FIN : Ich muss heute lernen.","können = pouvoir, savoir ; müssen = devoir ; dürfen = avoir le droit ; wollen = vouloir ; sollen = devoir (consigne) ; möchte = voudrais.","Attention : nicht müssen = ne pas être obligé ; nicht dürfen = être interdit."],
+  ex:[['o','Ich muss heute Deutsch lernen|Heute muss ich Deutsch lernen','Je dois apprendre l\'allemand aujourd\'hui.'],['o','Darf ich das Fenster öffnen','Puis-je ouvrir la fenêtre ?'],['o','Wir wollen am Wochenende schwimmen|Am Wochenende wollen wir schwimmen','Nous voulons nager le week-end.'],['t','Je peux venir.','Ich kann kommen','können en 2e, infinitif à la fin.'],['t','Tu n\'as pas le droit de fumer.','Du darfst nicht rauchen','dürfen : du darfst.'],['t','Il doit travailler.','Er muss arbeiten','müssen : er muss.'],['e','Tu n\'es pas obligé : Du ___ nicht kommen.','musst','nicht müssen = ne pas être obligé.'],['e','C\'est interdit : Hier ___ man nicht parken.','darf','nicht dürfen = interdit.']],
+  qcm:[['« Je sais nager » :',['Ich kann schwimmen.','Ich muss schwimmen.','Ich darf schwimmen.'],0]]}
+]},
+{id:'perf',nom:'Le passé composé (Perfekt)',regles:[
+ {id:'r-perf-haben',titre:'Perfekt avec haben',regle:["Perfekt = haben (ou sein) conjugué en 2e position + participe passé à la FIN.","Verbes réguliers : ge + radical + t : spielen → gespielt, machen → gemacht, kaufen → gekauft, hören → gehört.","Radical en -t ou -d : gearbeitet.","Ich habe gestern Fußball gespielt."],
+  ex:[['e','Ich habe Fußball ___. (spielen)','gespielt','ge + spiel + t.'],['e','Wir ___ Pizza gegessen. (haben)','haben','wir haben.'],['e','Er hat Musik ___. (hören)','gehört','ge + hör + t.'],['e','Du ___ viel gelernt. (haben)','hast','du hast.'],['e','Sie (elle) hat lange ___. (arbeiten)','gearbeitet','Radical en -t : gearbeitet.'],['e','Was hast du gestern ___? (machen)','gemacht','ge + mach + t.'],['e','Ich habe ein Buch ___. (kaufen)','gekauft','ge + kauf + t.'],['e','Mama hat Suppe ___. (kochen)','gekocht','ge + koch + t.'],['t','J\'ai joué au tennis.','Ich habe Tennis gespielt','habe en 2e, participe à la fin.']],
+  qcm:[['Participe de « machen » :',['gemacht','gemachen','machte'],0]]},
+ {id:'r-perf-fort',titre:'Participes des verbes forts',regle:["Les verbes forts font leur participe en ge…en, souvent avec une autre voyelle : à apprendre.","essen → gegessen, trinken → getrunken, sehen → gesehen, lesen → gelesen, schreiben → geschrieben, schlafen → geschlafen,","nehmen → genommen, sprechen → gesprochen, finden → gefunden, geben → gegeben, helfen → geholfen, singen → gesungen."],
+  ex:[['e','Ich habe Pizza ___. (essen)','gegessen','essen → gegessen.'],['e','Wir haben Wasser ___. (trinken)','getrunken','trinken → getrunken.'],['e','Hast du den Film ___? (sehen)','gesehen','sehen → gesehen.'],['e','Er hat ein Buch ___. (lesen)','gelesen','lesen → gelesen.'],['e','Ich habe einen Brief ___. (schreiben)','geschrieben','schreiben → geschrieben.'],['e','Hast du gut ___? (schlafen)','geschlafen','schlafen → geschlafen.'],['e','Sie hat den Bus ___. (nehmen)','genommen','nehmen → genommen.'],['e','Wir haben Deutsch ___. (sprechen)','gesprochen','sprechen → gesprochen.'],['e','Ich habe meinen Schlüssel ___. (finden)','gefunden','finden → gefunden.'],['e','Er hat mir ein Geschenk ___. (geben)','gegeben','geben → gegeben.'],['e','Du hast mir ___. (helfen)','geholfen','helfen → geholfen.'],['e','Wir haben ein Lied ___. (singen)','gesungen','singen → gesungen.']],
+  qcm:[['Participe de « trinken » :',['getrinkt','getrunken','getranken'],1]]},
+ {id:'r-perf-sein',titre:'Perfekt avec sein',regle:["On utilise sein (pas haben) avec les verbes de déplacement ou de changement d'état :","gehen → ist gegangen, fahren → ist gefahren, kommen → ist gekommen, fliegen → ist geflogen, laufen → ist gelaufen, aufstehen → ist aufgestanden.","Et aussi : sein → ist gewesen, bleiben → ist geblieben, passieren → ist passiert.","Ich bin nach Berlin gefahren."],
+  ex:[['e','Ich ___ nach Berlin gefahren.','bin','Déplacement → sein : ich bin.'],['e','Wir ___ ins Kino gegangen.','sind','Déplacement → sein : wir sind.'],['e','Er ist spät ___. (kommen)','gekommen','kommen → ist gekommen.'],['e','___ du zu Hause geblieben?','Bist','bleiben → sein : bist du.'],['e','Ich bin um 7 Uhr ___. (aufstehen)','aufgestanden','aufstehen → ist aufgestanden.'],['e','Sie (elle) ___ krank gewesen.','ist','sein → ist gewesen.'],['e','Ich ___ Pizza gegessen.','habe','Piège : manger n\'est pas un déplacement → haben.'],['e','Wir sind nach Spanien ___. (fliegen)','geflogen','fliegen → ist geflogen.'],['e','Was ist ___? (passieren)','passiert','passieren → ist passiert (sans ge).'],['t','Je suis allé à l\'école.','Ich bin in die Schule gegangen|Ich bin zur Schule gegangen','gehen → bin gegangen.']],
+  qcm:[['Ich … nach Hause gegangen.',['habe','bin','ist'],1]]},
+ {id:'r-perf-part',titre:'Participes sans ge- et verbes séparables',regle:["Pas de ge- pour les verbes en -ieren (fotografiert, telefoniert) ni pour ceux qui commencent par be-, ver-, er- (besucht, verstanden, erzählt, vergessen).","Verbes séparables (aufräumen, einkaufen, anrufen) : ge se met au milieu : aufgeräumt, eingekauft, angerufen.","Ich habe mein Zimmer aufgeräumt."],
+  ex:[['e','Ich habe Fotos ___. (fotografieren)','fotografiert','-ieren : pas de ge.'],['e','Hast du das ___? (verstehen)','verstanden','ver- : pas de ge.'],['e','Wir haben Oma ___. (besuchen)','besucht','be- : pas de ge.'],['e','Ich habe mein Zimmer ___. (aufräumen)','aufgeräumt','Séparable : auf-ge-räumt.'],['e','Er hat mich ___. (anrufen)','angerufen','Séparable : an-ge-rufen.'],['e','Ich habe es ___. (vergessen)','vergessen','ver- : pas de ge.'],['e','Sie hat lange ___. (telefonieren)','telefoniert','-ieren : pas de ge.'],['e','Hast du schon ___? (einkaufen)','eingekauft','Séparable : ein-ge-kauft.'],['e','Er hat eine Geschichte ___. (erzählen)','erzählt','er- : pas de ge.']],
+  qcm:[['Participe de « besuchen » :',['gebesucht','besucht','besuchen'],1]]}
+]}
+];
+const ORDRE_MODULES=['art','pron','pres','num','ordre','neg','wq','cas','mod','perf'];
+const REGLES=[];
+for(const m of MODULES)for(const r of m.regles){r.type='regle';r.module=m.id;r.nom=r.titre;REGLES.push(r)}
+const ELEMENTS={};
+for(const x of MOTS.concat(REGLES))ELEMENTS[x.id]=x;
+const NOMS_MODULES={test:'Test de positionnement'};
+for(const m of MODULES)NOMS_MODULES[m.id]=m.nom;
+for(const t of THEMES)NOMS_MODULES['voc-'+t[0]]='Vocabulaire : '+t[1];
+
+/* Test de positionnement (20 questions) */
+const TEST=[
+{m:'art',q:'___ Mädchen spielt.',o:['der','die','das','den'],r:2},
+{m:'art',q:'Pluriel de « das Buch » :',o:['die Buchs','die Bücher','die Buche','die Büchen'],r:1},
+{m:'pron',q:'Das ist Anna. ___ ist 16.',o:['Er','Sie','Es','Ihr'],r:1},
+{m:'pron',q:'___ seid nett. (vous, des amis)',o:['Ihr','Sie','Wir','Du'],r:0},
+{m:'pres',q:'du ___ (fahren)',o:['fahrst','fährst','fährt','fahren'],r:1},
+{m:'pres',q:'er ___ (essen)',o:['esst','isst','esset','essen'],r:1},
+{m:'num',q:'17 :',o:['siebenzehn','siebzehn','siebzig','sechzehn'],r:1},
+{m:'num',q:'15 h 30 (on le dit familièrement) :',o:['halb drei','halb vier','drei halb','Viertel nach drei'],r:1},
+{m:'ordre',q:'Quelle phrase est correcte ?',o:['Heute ich spiele Fußball.','Heute spiele ich Fußball.','Heute spiele Fußball ich.','Ich heute spiele Fußball.'],r:1},
+{m:'ordre',q:'Ich bleibe zu Hause, …',o:['weil es regnet.','weil regnet es.','weil es regnen.','weil es ist regnet.'],r:0},
+{m:'neg',q:'Ich habe ___ Hund.',o:['nicht','kein','keinen','keine'],r:2},
+{m:'neg',q:'Je ne suis pas fatigué :',o:['Ich bin kein müde.','Ich bin nicht müde.','Ich nicht bin müde.','Ich bin müde kein.'],r:1},
+{m:'wq',q:'___ wohnst du? — In Lyon.',o:['Wer','Wo','Wann','Wie'],r:1},
+{m:'wq',q:'___ kommst du? — Aus Frankreich.',o:['Wohin','Woher','Wo','Was'],r:1},
+{m:'cas',q:'Ich sehe ___ Hund.',o:['der','den','dem','des'],r:1},
+{m:'cas',q:'Ich fahre mit ___ Bus.',o:['der','den','dem','die'],r:2},
+{m:'mod',q:'Er ___ gut schwimmen. (können)',o:['kannt','kann','könnt','können'],r:1},
+{m:'mod',q:'Je dois travailler :',o:['Ich muss arbeiten.','Ich muss arbeite.','Ich arbeiten muss.','Ich müsse arbeiten.'],r:0},
+{m:'perf',q:'Ich ___ nach Berlin gefahren.',o:['habe','bin','hat','ist'],r:1},
+{m:'perf',q:'Participe passé de « essen » :',o:['geesst','gegessen','geessen','gessen'],r:1}
+];
+function priorites(parModule){
+  const faibles=ORDRE_MODULES.filter(m=>(parModule[m]??0)<2);
+  return faibles.concat(ORDRE_MODULES.filter(m=>!faibles.includes(m)));
+}
+function prochainesRegles(etats,prio,n){
+  const out=[];
+  for(const mid of prio){const m=MODULES.find(x=>x.id===mid);if(!m)continue;
+    const r=m.regles.find(r=>!(etats[r.id]&&etats[r.id].vu));
+    if(r&&out.length<n)out.push(r);}
+  return out;
+}
+function prochainsMots(etats,n){return MOTS.filter(v=>!(etats[v.id]&&etats[v.id].vu)).slice(0,n)}
+function dus(etats,d){
+  return Object.values(etats).filter(e=>e.vu&&e.prochaine&&e.prochaine<=d&&ELEMENTS[e.id])
+    .sort((a,b)=>a.prochaine<b.prochaine?-1:a.prochaine>b.prochaine?1:(a.boite||0)-(b.boite||0));
+}
+function serieJours(parDate,d){
+  let n=0,x=d;if((parDate[x]||0)>=SEUIL_SERIE)n++;x=ajouterJours(x,-1);
+  while((parDate[x]||0)>=SEUIL_SERIE){n++;x=ajouterJours(x,-1)}
+  return n;
+}
+function topErreurs(liste,n){
+  const g={};
+  for(const r of liste){if(r.juste)continue;const k=r.element+'|'+r.question;
+    const e=g[k]||(g[k]={question:r.question,attendu:r.attendu,module:r.moduleNom,fois:0,reponses:[]});
+    e.fois++;if(r.reponse&&!e.reponses.includes(r.reponse))e.reponses.push(r.reponse);}
+  return Object.values(g).sort((a,b)=>b.fois-a.fois).slice(0,n);
+}
+/*LOGIQUE-FIN*/
+
+/* ---------- Interface ---------- */
+const $=s=>document.querySelector(s);
+const ecran=$('#ecran');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const auj=()=>ymd(new Date());
+const heure=()=>{const t=new Date();return [t.getHours(),t.getMinutes(),t.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':')};
+const melanger=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hasard=a=>a[Math.floor(Math.random()*a.length)];
+const BRAVO=['Super !','Exact !','Bien joué !','Parfait !','Bravo !','C\'est ça !'];
+const OUPS=['Presque !','Pas grave, regarde :','On le revoit dans un instant.','Pas encore, mais ça vient !'];
+const SVG_SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const spk=t=>`<button type="button" class="spk" data-dire="${esc(t)}" aria-label="Écouter en allemand">${SVG_SPK}</button>`;
+
+let voixDe=null;
+function chercherVoix(){try{const v=speechSynthesis.getVoices();voixDe=v.find(x=>/^de[-_]DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}}
+try{chercherVoix();speechSynthesis.onvoiceschanged=chercherVoix}catch(e){}
+function parler(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(voixDe)u.voice=voixDe;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+const S={el:{},profil:null,jour:null,reps:[],jours:{},seance:null,vue:'seance',parentOk:false,dateParent:null,erreurEcriture:false,codeDistant:null};
+
+function jourVide(d){return{date:d,questions:0,justes:0,secondes:0,modules:{},nouveauxMots:0,nouvellesRegles:0,objectifSecondes:(reglages().objectifMin)*60,maj:Date.now()}}
+function reglages(){return Object.assign({},REGLAGES,S.profil?.reglages||{})}
+
+/* ---------- Enregistrement : sur le telephone (localStorage) + copie dans le tableau Google (Apps Script) ---------- */
+const PFX='allde1:';
+let stockageOk=true;
+try{localStorage.setItem(PFX+'essai','1');localStorage.removeItem(PFX+'essai')}catch(e){stockageOk=false}
+function lsLire(k){try{const v=localStorage.getItem(PFX+k);return v?JSON.parse(v):null}catch(e){return null}}
+function lsEcrire(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v));return true}catch(e){return false}}
+function lsEffacer(k){try{localStorage.removeItem(PFX+k)}catch(e){}}
+function lsCles(debut){const r=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(PFX+debut))r.push(k.slice(PFX.length))}}catch(e){}return r}
+
+function ecrire(chemin,data){
+  const copie=JSON.parse(JSON.stringify(data));
+  if(!lsEcrire('doc:'+chemin,copie)&&!S.erreurEcriture){S.erreurEcriture=true;banniere(stockageOk?'La mémoire du téléphone est pleine : les réponses ne sont plus enregistrées.':'Ce navigateur n\'enregistre rien (navigation privée ?) : ouvre la page normalement.')}
+  if(!URL_SCRIPT)return;
+  const f=lsLire('file')||{};
+  if(chemin==='config/profil'){
+    const c=copie.codeParent||'';delete copie.codeParent;
+    if(c&&c!==(lsLire('codeServeur')||''))f.code={nouveau:c,ancien:lsLire('codeServeur')||''};
+  }
+  f[chemin]=copie;lsEcrire('file',f);planifierEnvoi(3000);
+}
+
+/* File d'attente : envoyee au tableau Google des que possible (text/plain = pas de pre-requete CORS) */
+let minuterie=null,envoiEnCours=false;
+function planifierEnvoi(ms){if(!URL_SCRIPT)return;clearTimeout(minuterie);minuterie=setTimeout(envoyerFile,ms)}
+async function appelScript(corps,garder){
+  const r=await fetch(URL_SCRIPT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corps),keepalive:!!garder,redirect:'follow'});
+  return r.json();
+}
+async function envoyerFile(){
+  if(envoiEnCours||!URL_SCRIPT)return;
+  const f=lsLire('file');if(!f||!Object.keys(f).length)return;
+  if(navigator.onLine===false){planifierEnvoi(60000);return}
+  envoiEnCours=true;
+  try{
+    const taille=JSON.stringify(f).length;
+    const j=await appelScript({action:'enregistrer',docs:f},taille<60000);
+    if(j&&j.ok){
+      const g=lsLire('file')||{};
+      for(const k in f)if(JSON.stringify(g[k])===JSON.stringify(f[k]))delete g[k];
+      lsEcrire('file',g);
+      if(f.code&&j.code==='ok'){lsEcrire('codeServeur',f.code.nouveau);lsEffacer('codeRefuse')}
+      if(f.code&&j.code==='refuse')lsEcrire('codeRefuse',true);
+      if(Object.keys(g).length)planifierEnvoi(1000);
+    }else planifierEnvoi(60000);
+  }catch(e){planifierEnvoi(60000)}
+  finally{envoiEnCours=false}
+}
+addEventListener('online',()=>planifierEnvoi(500));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')envoyerFile();else planifierEnvoi(1000)});
+function banniere(t){const b=$('#banner');if(!t){b.hidden=true;return}b.textContent=t;b.hidden=false}
+
+function assurerJour(){const d=auj();if(!S.jour||S.jour.date!==d){S.jour=jourVide(d);S.reps=[]}return d}
+
+function majEntete(){
+  const d=auj();const j=S.jour||jourVide(d);
+  const par={};for(const k in S.jours)par[k]=S.jours[k].questions||0;par[d]=j.questions;
+  $('#sSerie').textContent=serieJours(par,d);
+  $('#sDus').textContent=dus(S.el,d).length;
+  const obj=reglages().objectifMin;const min=Math.floor(j.secondes/60);
+  $('#sGoalTxt').textContent=`Objectif du jour : ${Math.min(min,obj)} / ${obj} min`+(min>=obj?' — atteint !':'');
+  $('#sGoal').style.width=Math.min(100,j.secondes/(obj*60)*100)+'%';
+}
+
+function enregistrerReponse(rec,elId,juste,libre){
+  const d=assurerJour();
+  const avant=S.el[elId]?Object.assign({},S.el[elId]):null;
+  if(elId&&ELEMENTS[elId]){
+    const e=noter(S.el[elId]||{id:elId,module:ELEMENTS[elId].module,nom:ELEMENTS[elId].nom},juste,d,libre);
+    e.id=elId;e.module=ELEMENTS[elId].module;e.nom=ELEMENTS[elId].nom;
+    S.el[elId]=e;ecrire('elements/'+elId,e);
+  }
+  rec.n=S.reps.length+1;S.reps.push(rec);
+  ajouterAuJour(rec);
+  ecrire('reponses/'+d,{date:d,liste:S.reps});
+  ecrire('jours/'+d,S.jour);
+  majEntete();
+  return avant;
+}
+function ajouterAuJour(rec){
+  const j=S.jour;j.questions++;if(rec.juste)j.justes++;j.secondes+=rec.secondes;
+  const m=j.modules[rec.module]||(j.modules[rec.module]={nom:rec.moduleNom,questions:0,justes:0});
+  m.questions++;if(rec.juste)m.justes++;j.maj=Date.now();
+}
+function marquerVu(elId){
+  const d=assurerJour();if(S.el[elId]&&S.el[elId].vu)return;
+  const x=ELEMENTS[elId];
+  const e={id:elId,module:x.module,nom:x.nom,vu:true,boite:0,prochaine:d,vues:0,justes:0,faux:0,introduit:d};
+  S.el[elId]=e;ecrire('elements/'+elId,e);
+  if(x.type==='voc')S.jour.nouveauxMots++;else S.jour.nouvellesRegles++;
+  ecrire('jours/'+d,S.jour);
+}
+function nouvelleRep(o){
+  const d=auj();
+  return Object.assign({ts:Date.now(),date:d,heure:heure(),remarque:'',secondes:Math.min(120,Math.max(1,Math.round((Date.now()-S.t0)/1000))),revision:false,libre:false},o);
+}
+
+/* ---------- Chargement (depuis le telephone : marche hors ligne) ---------- */
+function charger(){
+  S.profil=lsLire('doc:config/profil');
+  S.el={};S.jours={};
+  for(const k of lsCles('doc:elements/')){const x=lsLire(k);if(x&&x.id)S.el[x.id]=x}
+  for(const k of lsCles('doc:jours/')){const x=lsLire(k);if(x&&x.date)S.jours[x.date]=x}
+  const d=auj();
+  S.jour=S.jours[d]?JSON.parse(JSON.stringify(S.jours[d])):jourVide(d);
+  const rp=lsLire('doc:reponses/'+d);S.reps=rp&&rp.liste?rp.liste:[];
+  nettoyerAnciennes();
+  banniere(stockageOk?'':'Ce navigateur n\'enregistre rien (navigation privée ?) : ouvre la page normalement.');
+  demarrerVue();
+  if(URL_SCRIPT){envoyerToutUneFois();planifierEnvoi(2000);lireReglagesDistants()}
+}
+/* Premier branchement au tableau : tout ce qui est deja sur le telephone part une fois */
+function envoyerToutUneFois(){
+  if(lsLire('synchroInitiale'))return;
+  const f=lsLire('file')||{};
+  for(const k of lsCles('doc:')){const ch=k.slice(4),x=lsLire(k);if(!x||f[ch])continue;
+    if(ch==='config/profil'){const y=Object.assign({},x);const c=y.codeParent||'';delete y.codeParent;f[ch]=y;if(c&&!lsLire('codeServeur'))f.code={nouveau:c,ancien:''}}
+    else f[ch]=x}
+  lsEcrire('file',f);lsEcrire('synchroInitiale',true);
+}
+/* Les reponses de plus de 120 jours deja envoyees au tableau sont retirees du telephone (place) */
+function nettoyerAnciennes(){
+  if(!URL_SCRIPT)return;
+  const limite=ajouterJours(auj(),-120),f=lsLire('file')||{};
+  for(const k of lsCles('doc:reponses/')){const d=k.slice('doc:reponses/'.length);if(d<limite&&!f['reponses/'+d])lsEffacer(k)}
+}
+/* Reglages changes depuis le telephone du parent */
+async function lireReglagesDistants(){
+  try{const j=await appelScript({action:'reglages'});
+    if(j&&j.ok&&j.reglages&&S.profil&&(j.maj||0)>(S.profil.reglagesMaj||0)){
+      S.profil.reglages=Object.assign({},REGLAGES,j.reglages);S.profil.reglagesMaj=j.maj;
+      lsEcrire('doc:config/profil',S.profil);if(S.jour)S.jour.objectifSecondes=S.profil.reglages.objectifMin*60;majEntete()}
+  }catch(e){}
+}
+function demarrerVue(){
+  assurerJour();majEntete();
+  if(!S.profil||!S.profil.test)return accueilPremiere();
+  montrer(S.vue);
+}
+
+/* ---------- Onglets ---------- */
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
+  if(!S.profil||!S.profil.test){if(b.dataset.v!=='parent'){S.vue='seance';for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-selected',String(x===$('#t-seance')));if(S.test&&S.test.i<TEST.length)questionTest();else accueilPremiere();return}}
+  if(S.seance&&S.seance.enCours&&b.dataset.v!=='seance'){S.seance.pause=true}
+  montrer(b.dataset.v);
+};
+function montrer(v){
+  S.vue=v;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',String(b.dataset.v===v));
+  if(v==='seance'){if(S.seance&&S.seance.enCours)afficherItem();else accueilSeance()}
+  else if(v==='modules')vueModules();else if(v==='mots')vueMots();else vueParent();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dire]');if(b)parler(b.dataset.dire)});
+
+/* ---------- Premier lancement ---------- */
+function accueilPremiere(){
+  ecran.innerHTML=`<div class="card hero"><h2>Bienvenue !</h2>
+  <p>On commence par un petit test : 20 questions, environ 5 minutes. Il sert seulement à choisir par où commencer. Si tu ne sais pas, clique « Je ne sais pas » : c'est très bien aussi.</p>
+  ${S.profil&&S.profil.codeParent?'':`<label for="codeP">Pour le parent : choisissez un code pour l'onglet Parent (au moins 4 caractères)</label>
+  <input type="password" id="codeP" autocomplete="off">
+  <p class="mut" style="font-size:14px">Ce code évite seulement d'ouvrir l'onglet par hasard. Vous pourrez aussi le choisir plus tard dans l'onglet Parent.</p>`}
+  <div class="act"><button class="btn" id="goTest">Commencer le test</button></div>
+  ${URL_SCRIPT?`<p class="mut" style="font-size:14px;margin-top:16px">Vous êtes le parent et voulez seulement suivre ? Ouvrez l'onglet <b>Parent</b>.</p>
+  <details><summary>Déjà commencé sur un autre téléphone ?</summary><label for="codeR">Code parent</label><input type="password" id="codeR" autocomplete="off"><div class="act"><button class="btn sec petit" type="button" id="recup">Récupérer la progression</button></div></details>`:''}</div>`;
+  if($('#recup'))$('#recup').onclick=recupererProgression;
+  $('#goTest').onclick=()=>{
+    const c=$('#codeP')?$('#codeP').value.trim():'';
+    if(c&&c.length<4){alerteChamp('#codeP','Au moins 4 caractères, ou laissez vide.');return}
+    S.profil=Object.assign({creeLe:auj(),reglages:Object.assign({},REGLAGES)},S.profil||{});
+    if(c)S.profil.codeParent=c;
+    ecrire('config/profil',S.profil);
+    lancerTest();
+  };
+}
+function alerteChamp(sel,t){const i=$(sel);let p=i.nextElementSibling;if(!p||!p.classList.contains('alerte')){p=document.createElement('p');p.className='alerte';p.style.color='var(--ko)';i.after(p)}p.textContent=t;i.focus()}
+
+function lancerTest(){S.test={i:0,rep:[],ordre:TEST.map(t=>({t,o:melanger(t.o.map((x,k)=>({x,k})))}))};questionTest()}
+function questionTest(){
+  const T=S.test;if(T.i>=TEST.length)return finTest();
+  const {t,o}=T.ordre[T.i];S.t0=Date.now();
+  ecran.innerHTML=`<div class="card"><div class="prog"><span>Test de positionnement</span><span>${T.i+1} / ${TEST.length}</span></div>
+  <div class="pbar"><i style="width:${T.i/TEST.length*100}%"></i></div>
+  <div class="q">${esc(t.q)}</div><div class="opts">${o.map((y,k)=>`<button class="opt" data-k="${k}">${esc(y.x)}</button>`).join('')}</div>
+  <div class="act"><button class="btn sec petit" id="nsp">Je ne sais pas</button></div></div>`;
+  const choisir=k=>{
+    const y=k==null?null:o[k];const juste=!!y&&y.k===t.r;
+    T.rep.push({m:t.m,juste});
+    enregistrerReponse(nouvelleRep({module:'test',moduleNom:NOMS_MODULES.test,element:'test-'+(T.i+1),elementNom:'Test '+(T.i+1)+' ('+NOMS_MODULES[t.m]+')',type:'test',question:t.q,reponse:y?y.x:'(je ne sais pas)',attendu:t.o[t.r],juste}),null,juste);
+    T.i++;questionTest();
+  };
+  for(const b of ecran.querySelectorAll('.opt'))b.onclick=()=>choisir(+b.dataset.k);
+  $('#nsp').onclick=()=>choisir(null);
+}
+function finTest(){
+  const par={};for(const r of S.test.rep){par[r.m]=(par[r.m]||0)+(r.juste?1:0)}
+  for(const m of ORDRE_MODULES)par[m]=par[m]||0;
+  const total=S.test.rep.filter(r=>r.juste).length;
+  S.profil.test={date:auj(),score:total,total:TEST.length,parModule:par};
+  S.profil.priorites=priorites(par);
+  ecrire('config/profil',S.profil);
+  const faibles=S.profil.priorites.filter(m=>par[m]<2);
+  ecran.innerHTML=`<div class="card hero"><h2>Merci, c'est fait !</h2>
+  <div class="big"><div><b>${total}/${TEST.length}</b><span>bonnes réponses</span></div></div>
+  ${ORDRE_MODULES.map(m=>`<div class="row"><span>${esc(NOMS_MODULES[m])}</span><b>${par[m]}/2</b><div class="hb"><i style="width:${par[m]*50}%"></i></div></div>`).join('')}
+  <p style="margin-top:16px">${faibles.length?`On va commencer par : <b>${faibles.slice(0,3).map(m=>esc(NOMS_MODULES[m])).join(', ')}</b>. Chaque jour : un peu de révision, un peu de nouveau.`:'Très bon test ! On va consolider tout ça, avec du vocabulaire chaque jour.'}</p>
+  <div class="act"><button class="btn" id="go1">Commencer ma première séance</button></div></div>`;
+  $('#go1').onclick=()=>{majEntete();montrer('seance')};
+}
+
+/* ---------- Seance ---------- */
+function construireSeance(opt){
+  opt=opt||{};const d=assurerJour();const R=reglages();
+  const D=dus(S.el,d);const file=D.slice(0,60).map(e=>({id:e.id,k:'prod',revision:true}));
+  let nbM,nbR;
+  if(opt.bonus){nbM=4;nbR=opt.regle?1:0}
+  else{nbM=Math.max(0,(D.length>40?0:D.length>25?3:R.nouveauxMots)-(S.jour.nouveauxMots||0));
+       nbR=Math.max(0,(D.length>40?0:R.nouvellesRegles)-(S.jour.nouvellesRegles||0))}
+  const prio=S.profil&&S.profil.priorites||ORDRE_MODULES;
+  const regles=prochainesRegles(S.el,prio,nbR),mots=prochainsMots(S.el,nbM);
+  const prods=[];
+  for(const r of regles){file.push({id:r.id,k:'carte'},{id:r.id,k:'qcm'});prods.push({id:r.id,k:'prod'},{id:r.id,k:'prod'})}
+  for(const m of mots){file.push({id:m.id,k:'carte'},{id:m.id,k:'qcm'});prods.push({id:m.id,k:'prod'})}
+  let p=melanger(prods);
+  for(let i=1;i<p.length;i++)if(p[i].id===p[i-1].id){const j=p.findIndex((x,k)=>k>i&&x.id!==p[i].id);if(j>0)[p[i],p[j]]=[p[j],p[i]]}
+  return{file:file.concat(p),pos:0,nbDus:D.length,nbNouv:regles.length+mots.length,regles,mots,relances:{},justes:0,total:0,secondes:0,libre:false};
+}
+function accueilSeance(){
+  const s=construireSeance();S.prevu=s;const d=auj();
+  const demain=Object.values(S.el).filter(e=>e.vu&&e.prochaine&&e.prochaine<=ajouterJours(d,1)).length;
+  const rien=!s.file.length;
+  ecran.innerHTML=`<div class="card hero"><h2>${rien?'Tout est à jour !':'Ta séance du jour'}</h2>
+  <div class="big"><div><b>${s.nbDus}</b><span>révision${s.nbDus>1?'s':''} à faire</span></div><div><b>${s.nbNouv}</b><span>nouveauté${s.nbNouv>1?'s':''}</span></div></div>
+  ${s.regles.length?`<p>Nouvelle règle : <b>${esc(s.regles[0].titre)}</b></p>`:''}
+  ${s.mots.length?`<p>Nouveaux mots : <b>${esc(NOMS_MODULES[s.mots[0].module])}</b></p>`:''}
+  <p class="mut">${rien?`Bravo, toutes tes révisions sont faites. Demain : ${demain} révision${demain>1?'s':''} prévue${demain>1?'s':''}.`:'On commence par les révisions, puis le nouveau. Environ 15 minutes.'}</p>
+  <div class="act">${rien?'':'<button class="btn" id="go">Commencer</button>'}<button class="btn ${rien?'':'sec'}" id="bonus">${rien?'Apprendre 4 mots de plus':'Plus de nouveaux mots'}</button></div></div>`;
+  if($('#go'))$('#go').onclick=()=>{S.seance=s;s.enCours=true;afficherItem()};
+  $('#bonus').onclick=()=>{const b=construireSeance({bonus:true});b.file=b.file.filter(x=>!x.revision||rien);if(!b.file.length){$('#bonus').textContent='Tu as vu tous les mots !';return}S.seance=b;b.enCours=true;afficherItem()};
+}
+function entete(){
+  const s=S.seance;const n=s.file.length;
+  return `<div class="prog"><span>${s.libre?'Entraînement libre':(s.file[s.pos]&&s.file[s.pos].revision?'Révision':'Séance du jour')}</span><span>${s.pos+1} / ${n}</span></div><div class="pbar"><i style="width:${s.pos/n*100}%"></i></div>`;
+}
+function suivant(){S.seance.pos++;afficherItem()}
+function afficherItem(){
+  const s=S.seance;const it=s.file[s.pos];
+  if(!it)return finSeance();
+  const x=ELEMENTS[it.id];
+  if(it.k==='carte')return x.type==='voc'?carteMot(x):carteRegle(x);
+  if(it.k==='qcm')return qcmDecouverte(x,it);
+  return exercice(x,it);
+}
+function carteMot(v){
+  marquerVu(v.id);majEntete();
+  const art=v.g==='-'?'':ART[v.g];const dire=(art?art+' ':'')+v.mot;
+  ecran.innerHTML=`<div class="card">${entete()}<div class="cons">Nouveau mot · ${esc(NOMS_MODULES[v.module])}</div>
+  <div class="mot" style="margin:18px 0 6px">${art?`<span class="${art}">${art}</span>`:''}<span>${esc(v.mot)}</span>${spk(dire)}</div>
+  <p class="q" style="font-size:22px;margin:4px 0">${esc(v.fr)}</p>
+  ${v.pl?`<p>Pluriel : <b>die ${esc(v.pl.replace('/',' ou die '))}</b> ${spk('die '+v.pl.split('/')[0])}</p>`:v.g==='p'?'<p class="mut">Ce mot ne s\'emploie qu\'au pluriel.</p>':''}
+  ${art?`<p class="mut">Retiens l'article avec le mot : <b class="${art}">${art}</b> = ${art==='der'?'masculin':art==='das'?'neutre':v.g==='p'?'pluriel':'féminin'}.</p>`:''}
+  <div class="act"><button class="btn" id="ok">J'ai retenu</button></div></div>`;
+  parler(dire);$('#ok').onclick=suivant;$('#ok').focus();
+}
+function carteRegle(r){
+  marquerVu(r.id);majEntete();
+  ecran.innerHTML=`<div class="card">${entete()}<div class="cons">Nouvelle règle · ${esc(NOMS_MODULES[r.module])}</div>
+  <h2 style="font-size:clamp(26px,5vw,36px);margin:12px 0 14px">${esc(r.titre)}</h2>
+  <div class="regle">${r.regle.map(l=>`<p>${esc(l)}</p>`).join('')}</div>
+  <div class="act"><button class="btn" id="ok">J'ai compris</button></div></div>`;
+  $('#ok').onclick=suivant;$('#ok').focus();
+}
+function qcmDecouverte(x,it){
+  S.t0=Date.now();let q,opts,bon,dire='';
+  if(x.type==='voc'){
+    const art=x.g==='-'?'':ART[x.g]+' ';dire=art+x.mot;
+    q=`« ${art}${x.mot} » veut dire…`;
+    const autres=melanger(MOTS.filter(m=>m.theme===x.theme&&m.fr!==x.fr)).slice(0,3).map(m=>m.fr);
+    opts=melanger([x.fr].concat(autres));bon=x.fr;
+  }else{const c=hasard(x.qcm);q=c[0];opts=melanger(c[1]);bon=c[1][c[2]]}
+  ecran.innerHTML=`<div class="card">${entete()}<div class="cons">Découverte</div><div class="q">${esc(q)} ${dire?spk(dire):''}</div>
+  <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><div id="fb"></div><div class="act" id="act"></div></div>`;
+  for(const b of ecran.querySelectorAll('.opt'))b.onclick=()=>{
+    if(ecran.querySelector('.opt[disabled]'))return;
+    const o=opts[+b.dataset.k];const juste=o===bon;
+    for(const c of ecran.querySelectorAll('.opt')){c.disabled=true;if(opts[+c.dataset.k]===bon)c.classList.add('ok')}
+    if(!juste)b.classList.add('ko');
+    const rec=nouvelleRep({module:x.module,moduleNom:NOMS_MODULES[x.module],element:x.id,elementNom:x.nom,type:'qcm',question:q,reponse:o,attendu:bon,juste});
+    enregistrerReponse(rec,null,juste);
+    S.seance.total++;if(juste)S.seance.justes++;
+    $('#fb').innerHTML=`<div class="fb ${juste?'ok':'ko'}"><b class="t">${juste?hasard(BRAVO):'Regarde bien :'}</b>${juste?'':`La bonne réponse : <b>${esc(bon)}</b>.`} Tu vas l'écrire toi-même un peu plus loin.</div>`;
+    $('#act').innerHTML='<button class="btn" id="cont">Continuer</button>';$('#cont').onclick=suivant;$('#cont').focus();
+  };
+}
+function preparerExo(x){
+  const e=S.el[x.id];
+  if(x.type==='voc'){
+    const nomCommun=x.g!=='-';
+    if(nomCommun&&x.pl&&e&&e.boite>=2&&Math.random()<.35){
+      const art=ART[x.g];
+      return{type:'ecrire',voc:true,pluriel:true,consigne:'Écris le pluriel',question:`${art} ${x.mot} (${x.fr}) → die …`,attendu:'die '+x.pl.split('/')[0],dire:'die '+x.pl.split('/')[0],expl:''};
+    }
+    const bon=nomCommun?ART[x.g]+' '+x.mot:x.mot;
+    return{type:'ecrire',voc:true,consigne:nomCommun?'Écris en allemand, avec l\'article':'Écris en allemand',question:x.fr,attendu:bon,dire:bon,expl:''};
+  }
+  let i;const n=x.ex.length;do{i=Math.floor(Math.random()*n)}while(n>1&&e&&i===e.dernierEx);
+  const c=x.ex[i];const t=c[0];
+  if(t==='o'){const att=c[1].split('|');
+    return{type:'ordre',consigne:'Remets les mots dans l\'ordre',question:c[2],attendus:att,attendu:att[0],tuiles:tuiles(att[0]),dire:att[0],expl:x.regle[0],exIndex:i}}
+  const att=c[2].split('|');
+  if(t==='t')return{type:'traduire',consigne:'Traduis en allemand',question:c[1],attendus:att,attendu:att[0],dire:att[0],expl:c[3]||'',exIndex:i};
+  const q=c[1];const partie=q.includes(' : ')?q.split(' : ').pop():q;
+  const dire=q.includes('___')?partie.replace('___',att[0]).replace(/\s*\([^)]*\)/g,'').replace(/→/g,','):att[0];
+  return{type:'ecrire',consigne:'Complète',question:q,attendus:att,attendu:att[0],dire,expl:c[3]||'',exIndex:i};
+}
+function tuiles(ph){const w=nettoyer(ph,true).split(' ');w[0]=w[0].charAt(0).toLowerCase()+w[0].slice(1);return w}
+function exercice(x,it){
+  const ex=preparerExo(x);S.ex=ex;S.t0=Date.now();S.etape='q';
+  let corps;
+  if(ex.type==='ordre'){
+    let m;let essais=0;do{m=melanger(ex.tuiles)}while(m.join(' ')===ex.tuiles.join(' ')&&ex.tuiles.length>1&&++essais<10);
+    S.tu={dispo:m.map((w,k)=>({w,k})),pris:[]};
+    corps='<div class="zone" id="zone" aria-label="Ta phrase"></div><div class="tiles" id="tiles"></div>';
+  }else corps=`<input type="text" id="rep" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" enterkeyhint="done" aria-label="Ta réponse"><div class="uml">${['ä','ö','ü','ß'].map(c=>`<button type="button" data-c="${c}" aria-label="Insérer ${c}">${c}</button>`).join('')}</div>`;
+  ecran.innerHTML=`<form class="card" id="f" autocomplete="off">${entete()}<div class="cons">${esc(ex.consigne)}${x.type==='regle'?' · '+esc(x.titre):''}</div>
+  <div class="q">${esc(ex.question)}</div>${corps}<div id="fb"></div>
+  <div class="act" id="act"><button class="btn" type="submit" id="ver">Vérifier</button><button class="btn sec petit" type="button" id="nsp">Je ne sais pas</button></div></form>`;
+  if(ex.type==='ordre')dessinerTuiles();
+  else{const inp=$('#rep');inp.focus();for(const b of ecran.querySelectorAll('.uml button'))b.onclick=()=>{const s=inp.selectionStart??inp.value.length,f=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+b.dataset.c+inp.value.slice(f);inp.focus();inp.setSelectionRange(s+1,s+1)}}
+  $('#f').onsubmit=ev=>{ev.preventDefault();if(S.etape==='q')verifier(x,it,false);else suivant()};
+  $('#nsp').onclick=()=>verifier(x,it,true);
+}
+function dessinerTuiles(){
+  const T=S.tu;
+  $('#zone').innerHTML=T.pris.map((t,k)=>`<button type="button" class="tile" data-p="${k}">${esc(t.w)}</button>`).join('')||'<span class="mut" style="padding:6px">Touche les mots dans le bon ordre</span>';
+  $('#tiles').innerHTML=T.dispo.map((t,k)=>`<button type="button" class="tile" data-d="${k}">${esc(t.w)}</button>`).join('');
+  for(const b of ecran.querySelectorAll('[data-d]'))b.onclick=()=>{if(S.etape!=='q')return;T.pris.push(T.dispo.splice(+b.dataset.d,1)[0]);dessinerTuiles()};
+  for(const b of ecran.querySelectorAll('[data-p]'))b.onclick=()=>{if(S.etape!=='q')return;T.dispo.push(T.pris.splice(+b.dataset.p,1)[0]);dessinerTuiles()};
+}
+function verifier(x,it,nsp){
+  const ex=S.ex;const s=S.seance;let rep='',res;
+  if(ex.type==='ordre'){
+    if(!nsp&&S.tu.dispo.length){$('#fb').innerHTML='<p class="mut">Utilise tous les mots avant de vérifier.</p>';return}
+    rep=S.tu.pris.map(t=>t.w).join(' ');if(rep)rep=rep.charAt(0).toUpperCase()+rep.slice(1);
+    res=nsp?{juste:false,remarque:''}:corrigerOrdre(rep,ex.attendus);
+  }else{
+    rep=$('#rep').value;
+    if(!nsp&&!rep.trim()){$('#rep').focus();return}
+    if(nsp)rep='';
+    res=nsp?{juste:false,remarque:''}:ex.voc?corrigerVoc(rep,x,ex.pluriel):corriger(rep,ex.attendus,ex.type==='traduire');
+  }
+  S.etape='fb';
+  const rec=nouvelleRep({module:x.module,moduleNom:NOMS_MODULES[x.module],element:x.id,elementNom:x.nom,type:ex.type,question:ex.question,reponse:nsp?'(je ne sais pas)':rep,attendu:ex.attendu,juste:res.juste,remarque:res.remarque,revision:!!it.revision,libre:!!s.libre});
+  const avant=enregistrerReponse(rec,x.id,res.juste,s.libre);
+  if(ex.exIndex!=null&&S.el[x.id]){S.el[x.id].dernierEx=ex.exIndex}
+  s.total++;if(res.juste)s.justes++;s.secondes+=rec.secondes;
+  let relance=-1;
+  if(!res.juste){const nb=s.relances[x.id]||0;if(nb<2){s.relances[x.id]=nb+1;relance=Math.min(s.file.length,s.pos+4);s.file.splice(relance,0,{id:x.id,k:'prod'})}}
+  const inp=$('#rep');if(inp)inp.readOnly=true;
+  for(const b of ecran.querySelectorAll('.uml button'))b.disabled=true;
+  const autres=ex.attendus&&ex.attendus.length>1?`<span class="rem">Aussi possible : ${ex.attendus.slice(1,3).map(esc).join(' / ')}</span>`:'';
+  $('#fb').innerHTML=`<div class="fb ${res.juste?'ok':'ko'}"><b class="t">${res.juste?hasard(BRAVO):hasard(OUPS)}</b>
+   ${res.juste?'':`Bonne réponse : <b>${esc(ex.attendu)}</b> ${spk(ex.dire)}`}
+   ${res.juste?spk(ex.dire):''}
+   ${res.remarque?`<span class="rem">${esc(res.remarque)}</span>`:''}
+   ${!res.juste&&ex.expl?`<span class="rem">${esc(ex.expl)}</span>`:''}
+   ${!res.juste&&!nsp&&rep?`<span class="rem mut">Ta réponse : ${esc(rep)}</span>`:''}
+   ${res.juste?'':autres}
+   ${!res.juste?'<span class="rem">Ce point reviendra dans quelques questions, et demain.</span>':''}</div>`;
+  $('#act').innerHTML=`<button class="btn" type="submit" id="cont">Continuer</button>${!res.juste&&!nsp&&ex.type==='traduire'?'<button class="btn sec petit" type="button" id="moiaussi">Ma réponse est juste aussi</button>':''}`;
+  $('#cont').focus();
+  if(res.juste||x.type==='voc')parler(ex.dire);
+  const m=$('#moiaussi');
+  if(m)m.onclick=()=>{
+    rec.juste=true;rec.remarque='Validé par l\'élève (traduction différente) : à relire';
+    S.jour.justes++;S.jour.modules[rec.module].justes++;s.justes++;
+    const d=auj();
+    if(avant!==undefined){const e=noter(avant||{id:x.id},true,d,s.libre);e.id=x.id;e.module=x.module;e.nom=x.nom;S.el[x.id]=e;ecrire('elements/'+x.id,e)}
+    if(relance>=0){s.file.splice(relance,1);s.relances[x.id]--}
+    ecrire('reponses/'+d,{date:d,liste:S.reps});ecrire('jours/'+d,S.jour);majEntete();
+    $('#fb').innerHTML='<div class="fb ok"><b class="t">D\'accord !</b>C\'est noté, ton parent pourra relire cette traduction.</div>';m.remove();$('#cont').focus();
+  };
+}
+function finSeance(){
+  const s=S.seance;s.enCours=false;const d=auj();
+  const demain=Object.values(S.el).filter(e=>e.vu&&e.prochaine&&e.prochaine<=ajouterJours(d,1)).length;
+  const pc=s.total?Math.round(s.justes/s.total*100):0;
+  const obj=reglages().objectifMin;const fait=S.jour.secondes>=obj*60;
+  ecran.innerHTML=`<div class="card hero"><h2>${pc>=80?'Excellente séance !':pc>=50?'Belle séance !':'Bravo d\'avoir tenu bon !'}</h2>
+  <div class="big"><div><b>${s.total}</b><span>questions</span></div><div><b>${pc} %</b><span>de réussite</span></div><div><b>${Math.max(1,Math.round(s.secondes/60))} min</b><span>de travail</span></div></div>
+  <p>${fait?'Objectif du jour atteint. ':'Encore un peu et l\'objectif du jour est atteint. '}Demain : <b>${demain}</b> révision${demain>1?'s':''} prévue${demain>1?'s':''}.</p>
+  <p class="mut">Ce qui a été raté revient demain : c'est comme ça que la mémoire s'installe.</p>
+  <div class="act"><button class="btn" id="enc">Encore quelques mots</button><button class="btn sec" id="acc">Retour</button></div></div>`;
+  $('#enc').onclick=()=>{const b=construireSeance({bonus:true});b.file=b.file.filter(x=>!x.revision);if(!b.file.length)return;S.seance=b;b.enCours=true;afficherItem()};
+  $('#acc').onclick=()=>{S.seance=null;accueilSeance()};
+  majEntete();
+}
+
+/* ---------- Modules ---------- */
+function vueModules(){
+  const ligne=(r)=>{const e=S.el[r.id];return e&&e.vu?`<span class="dots" title="Boîte ${e.boite}">${[1,2,3,4,5].map(k=>`<i class="${e.boite>=k?'on':''}"></i>`).join('')}</span>`:'<span class="mut" style="font-size:14px">pas encore vue</span>'};
+  ecran.innerHTML=`<div class="card"><h2 style="font-size:30px">Les modules</h2><p class="mut">Les points verts montrent l'ancrage de chaque règle (5 = bien ancrée). Tu peux relire une règle ou t'entraîner sur un module.</p></div>`+
+  MODULES.map(m=>{const vues=m.regles.filter(r=>S.el[r.id]&&S.el[r.id].vu).length;const anc=m.regles.filter(r=>S.el[r.id]&&S.el[r.id].boite>=4).length;
+   return `<div class="card"><h3 style="font-size:22px">${esc(m.nom)}</h3><p class="mut" style="margin:6px 0">${vues}/${m.regles.length} règles vues · ${anc} ancrée${anc>1?'s':''}</p>
+   ${m.regles.map(r=>`<details><summary>${esc(r.titre)}&nbsp; ${ligne(r)}</summary><div class="regle" style="margin-top:6px">${r.regle.map(l=>`<p>${esc(l)}</p>`).join('')}</div></details>`).join('')}
+   <div class="act"><button class="btn petit" data-m="${m.id}">S'entraîner sur ce module</button></div></div>`}).join('');
+  for(const b of ecran.querySelectorAll('[data-m]'))b.onclick=()=>entrainement(b.dataset.m);
+}
+function entrainement(mid){
+  const m=MODULES.find(x=>x.id===mid);const file=[];
+  const vues=m.regles.filter(r=>S.el[r.id]&&S.el[r.id].vu);
+  const nouvelle=m.regles.find(r=>!(S.el[r.id]&&S.el[r.id].vu));
+  if(nouvelle){file.push({id:nouvelle.id,k:'carte'},{id:nouvelle.id,k:'qcm'})}
+  const pool=vues.concat(nouvelle?[nouvelle,nouvelle]:[]);
+  for(let i=0;i<8&&pool.length;i++)file.push({id:pool[i%pool.length].id,k:'prod'});
+  const f2=file.slice(0,nouvelle?2:0).concat(melanger(file.slice(nouvelle?2:0)));
+  S.seance={file:f2,pos:0,relances:{},justes:0,total:0,secondes:0,libre:true,enCours:true};
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',String(b.dataset.v==='seance'));S.vue='seance';
+  afficherItem();
+}
+
+/* ---------- Mots ---------- */
+function vueMots(){
+  ecran.innerHTML=`<div class="card"><h2 style="font-size:30px">Le vocabulaire</h2><p class="mut">${MOTS.length} mots en ${THEMES.length} thèmes. Les nouveaux mots arrivent chaque jour dans la séance. Touche le haut-parleur pour écouter.</p></div>`+
+  THEMES.map(([tid,tnom])=>{const L=MOTS.filter(m=>m.theme===tid);const vus=L.filter(m=>S.el[m.id]&&S.el[m.id].vu).length;
+   return `<div class="card"><details><summary><span style="font:700 20px Archivo,sans-serif">${esc(tnom)}</span>&nbsp;<span class="mut">· ${vus}/${L.length} vus</span></summary>
+   <div class="wl" style="margin-top:10px">${L.map(m=>{const e=S.el[m.id];const art=m.g==='-'?'':ART[m.g];const vu=e&&e.vu;
+     return `<div><span class="w">${art?`<span class="${art}">${art}</span> `:''}${esc(m.mot)}</span> <span class="mut">— ${vu?esc(m.fr):'…'}</span></div><span class="dots">${[1,2,3,4,5].map(k=>`<i class="${e&&e.boite>=k?'on':''}"></i>`).join('')}</span>${spk((art?art+' ':'')+m.mot)}`}).join('')}</div></details></div>`}).join('');
+}
+
+/* Recuperer la progression depuis le tableau Google (nouveau telephone, memoire videe) */
+async function recupererProgression(){
+  const c=$('#codeR').value.trim();if(c.length<4)return alerteChamp('#codeR','Au moins 4 caractères.');
+  const b=$('#recup');b.disabled=true;b.textContent='Récupération…';
+  try{const j=await appelScript({action:'restaurer',code:c,date:auj()});
+    if(!j||!j.ok){alerteChamp('#codeR',j&&j.raison==='code'?'Ce n\'est pas le bon code.':'Rien à récupérer.');return}
+    if(!j.profil||!j.profil.test){alerteChamp('#codeR','Le test n\'a pas encore été fait : commence-le ici.');return}
+    for(const e of j.elements||[])if(e&&e.id)lsEcrire('doc:elements/'+e.id,e);
+    for(const x of j.joursComplets||[])if(x&&x.date)lsEcrire('doc:jours/'+x.date,x);
+    if(j.liste&&j.liste.length)lsEcrire('doc:reponses/'+auj(),{date:auj(),liste:j.liste});
+    const P=Object.assign({},j.profil,{codeParent:c});lsEcrire('doc:config/profil',P);lsEcrire('codeServeur',c);
+    charger();
+  }catch(e){alerteChamp('#codeR','Pas de connexion : réessaie plus tard.')}
+  finally{const x=$('#recup');if(x){x.disabled=false;x.textContent='Récupérer la progression'}}
+}
+
+/* ---------- Parent ---------- */
+/* Sur le telephone de l'eleve (test deja fait) : donnees du telephone.
+   Sur un autre telephone (parent) avec URL_SCRIPT : donnees lues dans le tableau Google avec le code. */
+const modeDistant=()=>!!URL_SCRIPT&&!(S.profil&&S.profil.test);
+function vueParent(){
+  if(modeDistant())return vueParentDistant();
+  if(!S.profil||!S.profil.codeParent){
+    ecran.innerHTML=`<div class="card"><h2 style="font-size:30px">Espace parent</h2><p>Choisissez un code (au moins 4 caractères). Il évite que l'onglet s'ouvre par hasard ; ce n'est pas un vrai mot de passe.</p>
+    <label for="nc">Nouveau code</label><input type="password" id="nc" autocomplete="off"><div class="act"><button class="btn" id="okc">Enregistrer</button></div></div>`;
+    $('#okc').onclick=()=>{const c=$('#nc').value.trim();if(c.length<4)return alerteChamp('#nc','Au moins 4 caractères.');
+      S.profil=Object.assign({creeLe:auj(),reglages:Object.assign({},REGLAGES)},S.profil||{});S.profil.codeParent=c;ecrire('config/profil',S.profil);S.parentOk=true;vueParent()};
+    return;
+  }
+  if(!S.parentOk){
+    ecran.innerHTML=`<form class="card" id="fc"><h2 style="font-size:30px">Espace parent</h2><label for="cc">Code parent</label><input type="password" id="cc" autocomplete="off"><div class="act"><button class="btn" type="submit">Ouvrir</button></div></form>`;
+    $('#cc').focus();
+    $('#fc').onsubmit=ev=>{ev.preventDefault();if($('#cc').value.trim()===S.profil.codeParent){S.parentOk=true;vueParent()}else alerteChamp('#cc','Ce n\'est pas le bon code.')};
+    return;
+  }
+  if(!S.dateParent)S.dateParent=auj();
+  tableauParent();
+}
+function vueParentDistant(){
+  if(!S.codeDistant)S.codeDistant=lsLire('codeParentDistant');
+  if(S.codeDistant){if(!S.dateParent)S.dateParent=auj();return tableauParent()}
+  ecran.innerHTML=`<form class="card" id="fc"><h2 style="font-size:30px">Espace parent</h2><p class="mut">Pour suivre l'élève depuis ce téléphone.</p><label for="cc">Code parent</label><input type="password" id="cc" autocomplete="off"><div class="act"><button class="btn" type="submit" id="okd">Ouvrir</button></div><div id="nouv"></div></form>`;
+  $('#cc').focus();
+  $('#fc').onsubmit=async ev=>{ev.preventDefault();const c=$('#cc').value.trim();if(c.length<4)return alerteChamp('#cc','Au moins 4 caractères.');
+    $('#okd').disabled=true;
+    try{const j=await appelScript({action:'parent',code:c,date:auj()});
+      if(j&&j.ok){S.codeDistant=c;lsEcrire('codeParentDistant',c);S.dateParent=auj();S.cacheParent={[auj()]:j};return tableauParent()}
+      if(j&&j.raison==='pas_de_code'){
+        $('#nouv').innerHTML=`<p>Aucun code n'a encore été choisi. Gardez « ce code » comme code parent ?</p><div class="act"><button class="btn sec" type="button" id="garde">Oui, c'est mon code</button></div>`;
+        $('#garde').onclick=async()=>{try{const k=await appelScript({action:'code',nouveau:c,ancien:''});if(k&&k.ok){S.codeDistant=c;lsEcrire('codeParentDistant',c);S.dateParent=auj();tableauParent()}else alerteChamp('#cc','Impossible d\'enregistrer le code.')}catch(e){alerteChamp('#cc','Pas de connexion.')}};
+      }else alerteChamp('#cc','Ce n\'est pas le bon code.');
+    }catch(e){alerteChamp('#cc','Pas de connexion : réessayez plus tard.')}
+    finally{const b=$('#okd');if(b)b.disabled=false}
+  };
+}
+/* Donnees d'un jour pour le tableau parent */
+async function donneesParent(d){
+  if(!modeDistant()){
+    const par={};for(const k in S.jours)par[k]=S.jours[k].questions||0;par[auj()]=S.jour.questions;
+    let L=S.reps;if(d!==auj()){const x=lsLire('doc:reponses/'+d);L=x&&x.liste?x.liste:[]}
+    return{L,el:S.el,par,P:S.profil||{},R:reglages()};
+  }
+  S.cacheParent=S.cacheParent||{};
+  let j=S.cacheParent[d];
+  if(!j){try{j=await appelScript({action:'parent',code:S.codeDistant,date:d})}catch(e){j=null}
+    if(j&&!j.ok&&j.raison==='code'){S.codeDistant=null;lsEffacer('codeParentDistant');return null}
+    if(j&&j.ok)S.cacheParent[d]=j}
+  if(!j||!j.ok)return{erreur:true};
+  const el={};for(const e of j.elements||[])el[e.id]=Object.assign({vu:true},e);
+  const P=j.profil||{};
+  return{L:j.liste||[],el,par:j.jours||{},P,R:Object.assign({},REGLAGES,P.reglages||{})};
+}
+async function listeDuJour(d){const x=await donneesParent(d);return x&&x.L||[]}
+function resumeTexte(d,L,EL){
+  EL=EL||S.el;
+  const q=L.length,j=L.filter(r=>r.juste).length,sec=L.reduce((a,r)=>a+(r.secondes||0),0);
+  const mods={};for(const r of L){const m=mods[r.moduleNom]||(mods[r.moduleNom]={q:0,j:0});m.q++;if(r.juste)m.j++}
+  const E=Object.values(EL).filter(e=>e.vu);const c={ancre:0,encours:0,fragile:0};for(const e of E)c[categorie(e)]++;
+  const [y,mo,da]=d.split('-');
+  let t=`Allemand – résumé du ${da}/${mo}/${y}\n`;
+  t+=q?`Questions : ${q} — réussite ${Math.round(j/q*100)} % — temps ${Math.round(sec/60)} min\n`:'Aucune question ce jour-là.\n';
+  if(q){t+='Modules :\n'+Object.entries(mods).map(([k,m])=>`- ${k} : ${m.q} q., ${Math.round(m.j/m.q*100)} %`).join('\n')+'\n';
+    const te=topErreurs(L,10);if(te.length)t+='Erreurs les plus fréquentes :\n'+te.map(e=>`- ${e.question} → ${e.attendu} (${e.fois}×${e.reponses.length?', a répondu : '+e.reponses.slice(0,3).join(' / '):''})`).join('\n')+'\n';}
+  t+=`Mémoire : ${c.ancre} éléments ancrés, ${c.encours} en cours, ${c.fragile} fragiles (sur ${E.length} vus).\n`;
+  const vl=L.filter(r=>/Validé par l'élève/.test(r.remarque||''));if(vl.length)t+=`À relire : ${vl.length} traduction(s) validée(s) par l'élève.\n`;
+  return t;
+}
+async function tableauParent(){
+  const d=S.dateParent,distant=modeDistant();
+  ecran.innerHTML='<div class="card"><p>Chargement…</p></div>';
+  const D=await donneesParent(d);
+  if(!D)return vueParent();
+  if(D.erreur){ecran.innerHTML=`<div class="card"><h2>Pas de connexion</h2><p>Le résumé n'a pas pu être lu dans le tableau Google.</p><div class="act"><button class="btn" id="reess">Réessayer</button></div></div>`;$('#reess').onclick=tableauParent;return}
+  const {L,el,par,P,R}=D;
+  const q=L.length,j=L.filter(r=>r.juste).length,sec=L.reduce((a,r)=>a+(r.secondes||0),0);
+  const mods={};for(const r of L){const m=mods[r.moduleNom]||(mods[r.moduleNom]={q:0,j:0});m.q++;if(r.juste)m.j++}
+  const te=topErreurs(L,10);
+  const E=Object.values(el).filter(e=>e.vu&&ELEMENTS[e.id]);const c={ancre:[],encours:[],fragile:[]};for(const e of E)c[categorie(e)].push(e);
+  const tot=E.length||1;
+  const [y,mo,da]=d.split('-');
+  ecran.innerHTML=`<div class="card"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="font-size:30px">Résumé du ${da}/${mo}/${y}</h2>
+   <div style="display:flex;gap:8px;align-items:center"><button class="btn sec petit" id="pv" aria-label="Jour précédent">‹</button><input type="date" id="dp" value="${d}" max="${auj()}"><button class="btn sec petit" id="nx" aria-label="Jour suivant">›</button></div></div>
+   <div class="figs"><div><b>${q}</b><span>questions</span></div><div><b>${q?Math.round(j/q*100)+' %':'–'}</b><span>de réussite</span></div><div><b>${Math.round(sec/60)} min</b><span>de travail</span></div><div><b>${serieJours(par,auj())}</b><span>jours de suite</span></div></div>
+   <div class="act" style="margin-top:4px"><button class="btn" id="cp">Copier le résumé du jour</button></div><div id="cpz"></div></div>
+  <div class="card"><h3 style="font-size:22px">Modules travaillés</h3>${q?Object.entries(mods).sort((a,b)=>b[1].q-a[1].q).map(([k,m])=>`<div class="row"><span>${esc(k)}</span><span>${m.q} q. · <b>${Math.round(m.j/m.q*100)} %</b></span><div class="hb"><i style="width:${m.j/m.q*100}%"></i></div></div>`).join(''):'<p class="mut">Rien ce jour-là.</p>'}</div>
+  <div class="card"><h3 style="font-size:22px">Les erreurs les plus fréquentes</h3>${te.length?te.map(e=>`<div class="err"><div>${esc(e.question)} <span class="tag">${e.fois}×</span></div><div>Bonne réponse : <span class="g">${esc(e.attendu)}</span>${e.reponses.length?` · réponse donnée : <span class="b">${e.reponses.slice(0,3).map(esc).join(' / ')}</span>`:''}</div><div class="mut" style="font-size:14px">${esc(e.module)}</div></div>`).join(''):'<p class="mut">Aucune erreur ce jour-là.</p>'}</div>
+  <div class="card"><h3 style="font-size:22px">La mémoire (tous les jours)</h3>
+   <div class="hb tri" style="height:16px;margin-top:12px"><i style="width:${c.ancre.length/tot*100}%"></i><i style="width:${c.encours.length/tot*100}%"></i><i style="width:${c.fragile.length/tot*100}%"></i></div>
+   <div class="leg"><span><b style="color:var(--ok)">${c.ancre.length}</b> ancrés (révision dans 14 à 30 jours)</span><span><b>${c.encours.length}</b> en cours (3 à 7 jours)</span><span><b style="color:var(--ko)">${c.fragile.length}</b> fragiles (raté récemment ou tout nouveau)</span></div>
+   <details><summary>Voir les éléments fragiles</summary><p>${c.fragile.map(e=>esc(e.nom)).join(' · ')||'Aucun.'}</p></details>
+   <details><summary>Voir les éléments ancrés</summary><p>${c.ancre.map(e=>esc(e.nom)).join(' · ')||'Pas encore : il faut quelques semaines.'}</p></details></div>
+  <div class="card"><h3 style="font-size:22px">Toutes les réponses du jour</h3>${q?`<div class="scroll"><table class="stack"><thead><tr><th>Heure</th><th>Module</th><th>Question</th><th>Réponse</th><th>Attendu</th><th>Résultat</th><th>Temps</th></tr></thead><tbody>
+   ${L.slice().reverse().map(r=>`<tr><td>${esc(r.heure)}</td><td>${esc(r.moduleNom)}</td><td>${esc(r.question)}</td><td>${esc(r.reponse)}</td><td>${esc(r.attendu)}</td><td class="${r.juste?'ok':'ko'}">${r.juste?'juste':'faux'}${r.remarque?`<div class="mut" style="font-weight:400">${esc(r.remarque)}</div>`:''}</td><td>${esc(r.secondes)} s</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Aucune réponse.</p>'}</div>
+  <div class="card"><h3 style="font-size:22px">Réglages</h3>
+   <label for="rm">Nouveaux mots par jour</label><select id="rm">${[3,4,6,8,10].map(n=>`<option ${n===R.nouveauxMots?'selected':''}>${n}</option>`).join('')}</select>
+   <label for="ro">Objectif quotidien (minutes)</label><select id="ro">${[10,15,20,25].map(n=>`<option ${n===R.objectifMin?'selected':''}>${n}</option>`).join('')}</select>
+   ${P.test?`<p class="mut" style="margin-top:14px">Test de positionnement du ${esc(P.test.date)} : ${esc(P.test.score)}/${esc(P.test.total)}.</p>`:''}${distant?'<p class="mut" style="font-size:14px">Résumé lu dans le tableau Google (réponses envoyées par le téléphone de l\'élève).</p>':''}${lsLire('codeRefuse')&&!distant?'<p class="mut" style="font-size:14px">Le tableau Google a déjà un autre code parent : sur l\'autre téléphone, utilisez ce premier code.</p>':''}
+   <div class="act">${distant?'':'<button class="btn sec petit" id="rt">Refaire le test de positionnement</button>'}<button class="btn sec petit" id="ccode">Changer le code</button><button class="btn sec petit" id="lock">Verrouiller</button></div></div>`;
+  const aller=n=>{const x=ajouterJours(S.dateParent,n);if(x>auj())return;S.dateParent=x;tableauParent()};
+  $('#pv').onclick=()=>aller(-1);$('#nx').onclick=()=>aller(1);
+  $('#dp').onchange=e=>{if(e.target.value){S.dateParent=e.target.value>auj()?auj():e.target.value;tableauParent()}};
+  $('#cp').onclick=()=>{const t=resumeTexte(d,L,el);
+    const ok=()=>{$('#cp').textContent='Copié !';setTimeout(()=>{const b=$('#cp');if(b)b.textContent='Copier le résumé du jour'},2000)};
+    try{navigator.clipboard.writeText(t).then(ok,()=>montrerTexte(t))}catch(e){montrerTexte(t)}};
+  const sauver=async()=>{
+    const nv=Object.assign({},R,{nouveauxMots:+$('#rm').value,objectifMin:+$('#ro').value});
+    if(distant){try{const k=await appelScript({action:'reglages_parent',code:S.codeDistant,reglages:nv,maj:Date.now()});if(k&&k.ok){P.reglages=nv;S.cacheParent={}}}catch(e){alerteChamp('#ro','Pas de connexion : réglage non enregistré.')}return}
+    S.profil.reglages=nv;S.profil.reglagesMaj=Date.now();S.jour.objectifSecondes=nv.objectifMin*60;ecrire('config/profil',S.profil);majEntete()};
+  $('#rm').onchange=sauver;$('#ro').onchange=sauver;
+  if($('#rt'))$('#rt').onclick=()=>{S.seance=null;lancerTest()};
+  $('#ccode').onclick=()=>{if(distant){S.codeDistant=null;lsEffacer('codeParentDistant');S.cacheParent={};vueParent();return}
+    S.profil.codeParent='';S.parentOk=false;vueParent()};
+  $('#lock').onclick=()=>{if(distant){S.codeDistant=null;lsEffacer('codeParentDistant');S.cacheParent={}}S.parentOk=false;vueParent()};
+}
+function montrerTexte(t){$('#cpz').innerHTML='<p class="mut">La copie automatique est bloquée : sélectionnez le texte ci-dessous et copiez-le.</p><textarea id="tx" readonly></textarea>';$('#tx').value=t;$('#tx').select()}
+
+charger();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
