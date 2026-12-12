@@ -1,5 +1,5 @@
 /* Page disponible hors ligne : reseau d'abord, copie en cache si pas de reseau */
-const CACHE='allemand-v5';
+const CACHE='allemand-v6';
 const FICHIERS=['./','index.html','manifest.webmanifest','icone-192.png','icone-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FICHIERS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
