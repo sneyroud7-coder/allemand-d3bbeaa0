@@ -1166,7 +1166,7 @@ function vueParent(){
     return;
   }
   if(!S.parentOk){
-    ecran.innerHTML=`<form class="card" id="fc"><h2 style="font-size:30px">Espace parent</h2><label for="cc">Code parent</label><input type="password" id="cc" autocomplete="off"><div class="act"><button class="btn" type="submit">Ouvrir</button></div></form>`;
+    ecran.innerHTML=`<form class="card" id="fc"><h2 style="font-size:30px">Espace parent</h2><label for="cc">Code parent</label><input type="password" id="cc" autocomplete="off"><div class="act"><button class="btn" type="submit">Ouvrir</button></div><p><a href="../ecole-8c0de2a0/adultes/#oubli">Code oublié ?</a></p></form>`;
     $('#cc').focus();
     $('#fc').onsubmit=ev=>{ev.preventDefault();if($('#cc').value.trim()===S.profil.codeParent){S.parentOk=true;vueParent()}else alerteChamp('#cc','Ce n\'est pas le bon code.')};
     return;
@@ -1177,7 +1177,7 @@ function vueParent(){
 function vueParentDistant(){
   if(!S.codeDistant)S.codeDistant=lsLire('codeParentDistant');
   if(S.codeDistant){if(!S.dateParent)S.dateParent=auj();return tableauParent()}
-  ecran.innerHTML=`<form class="card" id="fc"><h2 style="font-size:30px">Espace parent</h2><p class="mut">Pour suivre l'élève depuis ce téléphone.</p><label for="cc">Code parent</label><input type="password" id="cc" autocomplete="off"><div class="act"><button class="btn" type="submit" id="okd">Ouvrir</button></div><div id="nouv"></div></form>`;
+  ecran.innerHTML=`<form class="card" id="fc"><h2 style="font-size:30px">Espace parent</h2><p class="mut">Pour suivre l'élève depuis ce téléphone.</p><label for="cc">Code parent</label><input type="password" id="cc" autocomplete="off"><div class="act"><button class="btn" type="submit" id="okd">Ouvrir</button></div><div id="nouv"></div><p><a href="../ecole-8c0de2a0/adultes/#oubli">Code oublié ?</a></p></form>`;
   $('#cc').focus();
   $('#fc').onsubmit=async ev=>{ev.preventDefault();const c=$('#cc').value.trim();if(c.length<4)return alerteChamp('#cc','Au moins 4 caractères.');
     $('#okd').disabled=true;
@@ -1253,7 +1253,7 @@ async function tableauParent(){
    <label for="rm">Nouveaux mots par jour</label><select id="rm">${[3,4,6,8,10].map(n=>`<option ${n===R.nouveauxMots?'selected':''}>${n}</option>`).join('')}</select>
    <label for="ro">Objectif quotidien (minutes)</label><select id="ro">${[10,15,20,25].map(n=>`<option ${n===R.objectifMin?'selected':''}>${n}</option>`).join('')}</select>
    ${P.test?`<p class="mut" style="margin-top:14px">Test de positionnement du ${esc(P.test.date)} : ${esc(P.test.score)}/${esc(P.test.total)}.</p>`:''}${distant?'<p class="mut" style="font-size:14px">Résumé lu dans le tableau Google (réponses envoyées par le téléphone de l\'élève).</p>':''}${lsLire('codeRefuse')&&!distant?'<p class="mut" style="font-size:14px">Le tableau Google a déjà un autre code parent : sur l\'autre téléphone, utilisez ce premier code.</p>':''}
-   <div class="act">${distant?'':'<button class="btn sec petit" id="rt">Refaire le test de positionnement</button>'}<button class="btn sec petit" id="ccode">Changer le code</button><button class="btn sec petit" id="lock">Verrouiller</button></div></div>`;
+   <div class="act">${distant?'':'<button class="btn sec petit" id="rt">Refaire le test de positionnement</button>'}<a class="btn sec petit" href="../ecole-8c0de2a0/adultes/">Voir tous les jeux</a> <button class="btn sec petit" id="ccode">Changer le code</button><button class="btn sec petit" id="lock">Verrouiller</button></div></div>`;
   const aller=n=>{const x=ajouterJours(S.dateParent,n);if(x>auj())return;S.dateParent=x;tableauParent()};
   $('#pv').onclick=()=>aller(-1);$('#nx').onclick=()=>aller(1);
   $('#dp').onchange=e=>{if(e.target.value){S.dateParent=e.target.value>auj()?auj():e.target.value;tableauParent()}};
