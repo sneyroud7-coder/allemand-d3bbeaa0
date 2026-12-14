@@ -33,7 +33,7 @@ h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.05;margin:
 .bar{height:12px;background:#30333c;border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
 nav{display:flex;gap:2px;overflow-x:auto;max-width:1100px;margin:0 auto;scrollbar-width:none}
-nav button{background:none;border:0;color:#c3c7d0;font:600 16px Inter,sans-serif;padding:12px 16px;min-height:48px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button{flex:0 0 auto;background:none;border:0;color:#c3c7d0;font:600 16px Inter,sans-serif;padding:12px 16px;min-height:48px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
 nav button[aria-selected=true]{color:#fff;border-color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:22px max(4vw,16px) 64px}
 .card{background:var(--card);border-radius:18px;padding:clamp(18px,4vw,32px);margin-bottom:16px}
@@ -1888,7 +1888,7 @@ addEventListener('visibilitychange',()=>{if(!document.hidden)maj()});
 (()=>{const URL_S='https://script.google.com/macros/s/AKfycbyvE3CjyngqNrMF-1g8c-ayHWJ7tHIFXqViT8qhHcvfmFrL1Lkq1H5BMLIOmdrCXZUnNg/exec';
 const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ecrire=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const C=window.RECOMP,TOUS=lire('suivi-membres')||[];
-if(localStorage.getItem('suivi-essai')){const t=()=>{const e=document.createElement('a');e.textContent='Mode essai · rien n\'est compté';e.href='../ecole-8c0de2a0/adultes/';e.style.cssText='position:fixed;top:6px;right:6px;z-index:9000;font:13px system-ui,sans-serif;padding:8px 10px;border-radius:20px;background:#ffe08a;color:#1c2233;text-decoration:none;border:1px solid #c9a227';document.body.append(e)};document.body?t():addEventListener('DOMContentLoaded',t);return}
+if(localStorage.getItem('suivi-essai')){const t=()=>{const e=document.createElement('a');e.textContent='Essai';e.title='Mode essai : rien n\'est compté';e.href='../ecole-8c0de2a0/adultes/';e.style.cssText='position:fixed;top:6px;right:6px;z-index:9000;font:11px system-ui,sans-serif;padding:3px 8px;opacity:.85;border-radius:20px;background:#ffe08a;color:#1c2233;text-decoration:none;border:1px solid #c9a227';document.body.append(e)};document.body?t():addEventListener('DOMContentLoaded',t);return}
 if(!TOUS.length)return;
 if(location.pathname.includes('/login/'))return;
 /* espace de chaque appli ; un parent voit tout */
